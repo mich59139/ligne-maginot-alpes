@@ -54,8 +54,8 @@ function album(S){const q=s=>$(s,S),PH=$$('.pas',S),FG=[],QF=[];let pf=-1,ap=0;c
  A.lire=()=>{ap=0;const l=innerHeight*(GRAND()?.45:.5);let n=0;PH.forEach((p,i)=>{if(p.getBoundingClientRect().top<=l)n=i});if(n!==A.pp){A.pp=n;PH.forEach((p,k)=>p.classList.toggle('ici',k===n))}if(GRAND())montre(QF[n])};
  addEventListener('scroll',()=>{if(!ap)ap=requestAnimationFrame(A.lire)},{passive:true});addEventListener('resize',A.lire);
  q('.pha').onclick=()=>A.va(FG[pf-1].i);q('.phb').onclick=()=>A.va(FG[pf+1].i);q('.vues').onclick=()=>voir(FG[pf]);A.lire();return A}
-const AL=$('.recit.photos')?album($('.recit.photos')):null;
-if(AL){$$('.lieuxp [data-v]').forEach(b=>b.onclick=()=>AL.va(AL.PH.indexOf($('[data-lieu~="'+b.dataset.v+'"]'))));
+const AL=$$('.recit.photos').map(album);   // un chapitre peut avoir deux récits, avant et après la carte des lieux
+if(AL.length){$$('.lieuxp [data-v]').forEach(b=>b.onclick=()=>{const p=$('[data-lieu~="'+b.dataset.v+'"]'),a=AL.find(a=>a.PH.includes(p));a.va(a.PH.indexOf(p))});
  const h=location.hash.slice(1),p=h&&document.getElementById(h);if(p&&p.classList.contains('pas'))addEventListener('load',()=>scrollTo({top:scrollY+p.getBoundingClientRect().top-(GRAND()?innerHeight*.3:80),behavior:'instant'}))}
 {const g=$('.plgw');if(g&&g.scrollWidth>g.clientWidth){const X=$$('.pl2',g).map(b=>b.offsetLeft).sort((a,b)=>a-b);g.scrollLeft=(X[0]+X[X.length-1])/2-g.clientWidth/2}}
 

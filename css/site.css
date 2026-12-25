@@ -318,6 +318,11 @@ sup.o{font-size:.68em;line-height:0;vertical-align:baseline;position:relative;to
 .gv b{grid-column:1/-1;font:600 1rem/1.2 'Source Sans 3',system-ui,sans-serif;color:var(--doux);border-bottom:2px solid var(--sable2);padding-bottom:7px}
 .ccs.cinq .cx b{font-size:1.5rem}
 .tri.petits{flex-wrap:wrap;gap:6px;border-bottom:0;margin-bottom:14px}.tri.petits button{flex:0 1 auto;border-radius:22px;padding:10px 15px;font:600 1rem/1.15 'Source Sans 3',system-ui,sans-serif}
+/* « Fortifier les Alpes » : programmes et coûts */
+.lignes.prog th:first-child{width:27%}.lignes.prog th:nth-child(2){width:16%}.lignes.prog th:nth-child(3){width:21%}
+.lignes.chant th:first-child{width:18%}.lignes.chant th:nth-child(2){width:18%}.lignes.chant th:nth-child(3){width:38%}
+.lignes.prog td,.lignes.prog tbody th,.lignes.chant td,.lignes.chant tbody th{vertical-align:top}
+@media (max-width:760px){.lignes.prog th:first-child,.lignes.chant th:first-child{width:auto}}
 .lignes.trois{table-layout:fixed}.lignes.trois th:first-child{width:29%}.lignes.trois th:nth-child(2){width:24%}.lignes.trois th:nth-child(3){width:20%}
 @media (min-width:861px) and (max-width:1100px){.vol img{display:none}.mn .vol a{font-size:1.14rem}}
 @media (max-width:860px){.gv,.gv.dbl{display:block}.gv b{display:block;border:0;padding:12px 22px 3px 40px;font-size:.98rem}.tri.petits[data-pan] button{flex:0 1 auto;border-radius:22px;padding:11px 15px}}

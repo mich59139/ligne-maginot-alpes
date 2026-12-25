@@ -4,7 +4,7 @@ Les ouvrages, les hommes et les combats de la frontière italienne, du Petit-Sai
 
 **Le site : https://mich59139.github.io/ligne-maginot-alpes/**
 
-Il réunit douze chapitres illustrés, une carte, 170 fiches d'ouvrages, 1 148 noms, une galerie de 1 082 images et une page de photographies aériennes de 1939 et de 1945.
+Il réunit douze chapitres illustrés, une carte, 170 fiches d'ouvrages, 1 279 noms, une galerie de 1 104 images et une page de photographies aériennes de 1939 et de 1945.
 
 Site réalisé par Michel Thuillier, membre des Amis de l'Histoire du Pays Vizillois. Projet non commercial.
 

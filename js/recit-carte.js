@@ -4,6 +4,8 @@ const R=$('.recit.suivi');if(!R)return;
 const PAS=$$('.pas',R),LX=JSON.parse($('#lieux-recit').textContent);
 /* photographies dans le texte : agrandir au clic */
 $$('.pas figure img',R).forEach(im=>im.onclick=()=>{SERIE=null;agrandir({src:im.getAttribute('src'),alt:im.alt,w:+im.getAttribute('width'),h:+im.getAttribute('height'),leg:$('figcaption',im.parentElement).innerHTML})});
+/* avant et après : agrandir, avec passage d'une photographie à l'autre */
+{const PM=Object.fromEntries((window.PHOTOS||[]).map(p=>[p.s,p]));$$('.avap .im[data-ph]').forEach(b=>b.onclick=()=>serie(b.dataset.ph.split(' ').map(s=>PM[s]).filter(Boolean),+b.dataset.i))}
 /* aller à un passage, depuis les numéros du début du chapitre ou depuis une adresse */
 const haut=p=>scrollY+p.getBoundingClientRect().top-(GRAND()?innerHeight*.26:innerHeight*.42+76);
 const va=(p,b)=>scrollTo({top:haut(p),behavior:b||calmeR()});

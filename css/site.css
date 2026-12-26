@@ -342,3 +342,9 @@ sup.o{font-size:.68em;line-height:0;vertical-align:baseline;position:relative;to
 .cmp .dt.g{left:10px}.cmp .dt.r{right:10px}
 .cmp figcaption{padding:12px 0 0;color:var(--encre);font-size:1.03rem;line-height:1.55}.cmp h3{margin:0 0 4px}.cmp p{margin:0 0 6px}.cmp small{color:var(--doux);font-size:.92rem}
 @media (max-width:860px){.cmps{grid-template-columns:minmax(0,1fr)}}
+/* chiffres français et chiffres italiens, côte à côte */
+.lignes.regard{table-layout:fixed}.lignes.regard th,.lignes.regard td{vertical-align:top}.lignes.regard thead th{vertical-align:bottom}.lignes.regard th:first-child{width:26%}
+.lignes.quatre th:first-child{width:15%}.lignes.quatre th:nth-child(2){width:21%}
+.lignes.quatre .tot th,.lignes.quatre .tot td{border-top:3px solid var(--sable2)}
+.srcs{margin:18px 0 0;font-size:1rem;color:var(--doux)}
+@media (max-width:760px){.lignes.regard th:first-child,.lignes.quatre th:nth-child(2){width:auto}.lignes.regard td{display:block;padding:5px 0 3px}.lignes.regard td:before{display:block;font-size:.98rem}.lignes.quatre .tot th,.lignes.quatre .tot td{border-top:0}.lignes.quatre .tot{border-top:3px solid var(--sable2)}}

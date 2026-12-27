@@ -170,14 +170,14 @@ footer{border-top:1px solid var(--filet);padding:26px 0 44px;color:var(--doux);f
 .chr li a{display:block;padding:8px 14px;color:inherit;text-decoration:none;line-height:1.3}.chr li a:hover,.chr li a:focus{background:#efe6d8}.chr li small{display:block;color:#6a6057;font-size:.88rem}.chr li.rien{padding:8px 14px;color:#6a6057}
 .mn{position:sticky;top:0;z-index:1200;background:var(--menu);box-shadow:0 3px 12px rgba(30,12,8,.3)}
 .mn .large{display:flex}
-.mn ul{display:flex;list-style:none;margin:0 0 0 -20px;padding:0;flex:1}
+.mn ul{display:flex;list-style:none;margin:0 0 0 -15px;padding:0;flex:1}
 .mn li{display:flex}
 .mn a,.mn button{display:flex;align-items:center;height:var(--nav);color:#fff;font:700 1.16rem/1 'Source Sans 3',system-ui,sans-serif;text-decoration:none;background:none;border:0;cursor:pointer}
-.mn li>a{padding:0 21px}
+.mn li>a{padding:0 15px}
 .mn li>a:hover,.mn .fl2:hover{background:var(--menu2)}
 .mn li>a[aria-current]{background:var(--fond);color:var(--rouge-t);box-shadow:inset 0 5px 0 var(--sable2)}
 .mn :focus-visible{outline-color:#fff;outline-offset:-4px}
-.mn .sous>a{padding-right:8px}.mn .fl2{width:36px;justify-content:center;font-size:.8rem;padding:0 8px 0 0}
+.mn .sous>a{padding-right:6px}.mn .fl2{width:36px;justify-content:center;font-size:.8rem;padding:0 8px 0 0}
 .mn .sous>a[aria-current]+.fl2{background:var(--fond);color:var(--rouge-t);box-shadow:inset 0 5px 0 var(--sable2)}
 .mn .mb{display:none}
 .vol{display:none;position:absolute;left:0;right:0;top:100%;background:var(--carte);border-top:5px solid var(--sable2);box-shadow:0 14px 30px rgba(30,12,8,.32)}
@@ -186,7 +186,7 @@ footer{border-top:1px solid var(--filet);padding:26px 0 44px;color:var(--doux);f
 .vol img{width:104px;height:66px;object-fit:cover;border-radius:3px;flex:none}
 .vol a[aria-current]{color:var(--rouge-t)}
 @media (min-width:861px){.sous:hover .vol,.sous.ouv .vol{display:block}}
-@media (max-width:1240px) and (min-width:861px){.mn a,.mn button{font-size:1.04rem}.mn li>a{padding:0 13px}.mn ul{margin-left:-13px}.marque{font-size:1.75rem}}
+@media (max-width:1240px) and (min-width:861px){.mn a,.mn button{font-size:1.04rem}.mn li>a{padding:0 11px}.mn ul{margin-left:-11px}.marque{font-size:1.75rem}}
 @media (max-width:860px){
  :root{--nav:56px}
  .hd .large{flex-direction:column;align-items:stretch;padding-top:14px;padding-bottom:15px;gap:12px}.marque{font-size:1.62rem}.marque small{font-size:.96rem}.chr{flex:none}
@@ -305,7 +305,7 @@ sup.o{font-size:.68em;line-height:0;vertical-align:baseline;position:relative;to
 @media (max-width:860px){.tri[data-pan]{flex-wrap:wrap}.tri[data-pan] button{flex:1 0 46%;border-radius:6px 6px 0 0}}
 .pl.deuxc{columns:2;column-gap:46px}.pl.deuxc li{break-inside:avoid}@media (max-width:860px){.pl.deuxc{columns:1}}
 .pan .chapo{font-size:1.24rem;line-height:1.5}.cotes{border:1px solid var(--filet);background:var(--carte);padding:12px 20px;margin:0 0 20px}.cotes summary{font:600 1.22rem/1.3 'Crimson Pro',Georgia,serif;cursor:pointer}
-@media (max-width:1010px) and (min-width:861px){.mn a,.mn button{font-size:.94rem}.mn li>a{padding:0 9px}.mn .fl2{width:28px}}@media (min-width:861px){.mn li>a{white-space:nowrap}}
+@media (max-width:1060px) and (min-width:861px){.mn a,.mn button{font-size:.92rem}.mn li>a{padding:0 7px}.mn ul{margin-left:-7px}.mn .fl2{width:24px}}@media (min-width:861px){.mn li>a{white-space:nowrap}}
 
 /* ---------- huit chapitres et tableau des téléphériques ---------- */
 @media (max-width:1100px) and (min-width:861px){.ccs.huit{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -348,3 +348,11 @@ sup.o{font-size:.68em;line-height:0;vertical-align:baseline;position:relative;to
 .lignes.quatre .tot th,.lignes.quatre .tot td{border-top:3px solid var(--sable2)}
 .srcs{margin:18px 0 0;font-size:1rem;color:var(--doux)}
 @media (max-width:760px){.lignes.regard th:first-child,.lignes.quatre th:nth-child(2){width:auto}.lignes.regard td{display:block;padding:5px 0 3px}.lignes.regard td:before{display:block;font-size:.98rem}.lignes.quatre .tot th,.lignes.quatre .tot td{border-top:0}.lignes.quatre .tot{border-top:3px solid var(--sable2)}}
+
+/* page Contact : formulaire Tally et renseignements utiles, comme sur le site « Dauphiné 1940-1944 » */
+.ctp{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:34px 56px;align-items:start}
+.cte{margin-top:16px;background:#fffdf9;border:1px solid var(--filet);border-radius:6px;padding:22px 22px 8px;color-scheme:light}.cte iframe{display:block;width:100%;border:0}
+.ctf .av{margin:10px 0 0;font-size:.96rem;color:var(--doux)}
+.ctd p{margin:12px 0 0}.ctd dl{margin:18px 0 0}.ctd dt{font:600 1.2rem/1.3 'Crimson Pro',Georgia,serif;border-top:1px solid var(--filet);padding-top:12px}.ctd dd{margin:2px 0 14px}
+footer a{white-space:nowrap}
+@media (max-width:860px){.ctp{grid-template-columns:minmax(0,1fr)}}@media (max-width:560px){.cte{padding:16px 14px 6px}}

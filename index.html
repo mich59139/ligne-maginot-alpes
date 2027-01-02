@@ -2,50 +2,479 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>La ligne Maginot des Alpes : les ouvrages, les hommes et les combats</title>
-<meta name="description" content="La ligne Maginot des Alpes, du Petit-Saint-Bernard à Menton : construction, combats de juin 1940, ouvrages, noms des hommes, photographies et sources, jusqu&#x27;à la Libération de 1945.">
-<meta property="og:title" content="La ligne Maginot des Alpes : les ouvrages, les hommes et les combats"><meta property="og:description" content="La ligne Maginot des Alpes, du Petit-Saint-Bernard à Menton : construction, combats de juin 1940, ouvrages, noms des hommes, photographies et sources, jusqu&#x27;à la Libération de 1945."><meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="La ligne Maginot des Alpes"><meta property="og:url" content="https://mich59139.github.io/ligne-maginot-alpes/"><meta property="og:image" content="https://mich59139.github.io/ligne-maginot-alpes/partage.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<script>/* anciens liens directs vers la frise de l'accueil */if(location.hash==='#jours')location.replace('documentation.html#jours')</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La ligne Maginot des Alpes : le récit, les ouvrages et les hommes</title>
+<meta name="description" content="La ligne Maginot des Alpes, du Mont-Blanc à Menton : un récit en épisodes de 1920 à nos jours, des découvertes, les ouvrages, les noms des hommes, des photographies et des sources.">
+<meta property="og:title" content="La ligne Maginot des Alpes : le récit, les ouvrages et les hommes"><meta property="og:description" content="La ligne Maginot des Alpes, du Mont-Blanc à Menton : un récit en épisodes de 1920 à nos jours, des découvertes, les ouvrages, les noms des hommes, des photographies et des sources."><meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="La ligne Maginot des Alpes"><meta property="og:url" content="https://mich59139.github.io/ligne-maginot-alpes/"><meta property="og:image" content="https://mich59139.github.io/ligne-maginot-alpes/partage.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://mich59139.github.io/ligne-maginot-alpes/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%239e2a23'/%3E%3Cpath d='M5 23h22v3H5zM8 21a8 8 0 0 1 16 0z' fill='%23fff'/%3E%3Cpath d='M13 16h6v2h-6z' fill='%239e2a23'/%3E%3C/svg%3E">
-<style>.encart{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);background:var(--carte);border:1px solid var(--filet);border-radius:6px;overflow:hidden}.encart>a{display:block}.encart img{display:block;width:100%;height:100%;aspect-ratio:16/10;object-fit:cover;background:#4c5b6d}.encart>div{align-self:center;padding:26px 34px 24px}.encart h2{margin:0 0 .5em}.encart p{margin:0 0 .85em;line-height:1.55}.encart p:last-child{margin:.4em 0 0}.encart .bt{margin:.25em 0 .1em}@media (max-width:860px){.encart{grid-template-columns:minmax(0,1fr)}.encart img{height:auto}.encart>div{padding:20px 20px 20px}}</style>
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="recit/lib/leaflet.css">
+<style>
+@font-face{font-family:'Crimson Pro';font-weight:400;font-display:swap;src:url(recit/polices/crimson-pro-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Crimson Pro';font-weight:600;font-display:swap;src:url(recit/polices/crimson-pro-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Crimson Pro';font-weight:400;font-style:italic;font-display:swap;src:url(recit/polices/crimson-pro-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Source Sans 3';font-weight:400;font-display:swap;src:url(recit/polices/source-sans-3-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Source Sans 3';font-weight:400;font-style:italic;font-display:swap;src:url(recit/polices/source-sans-3-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'Source Sans 3';font-weight:600;font-display:swap;src:url(recit/polices/source-sans-3-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Source Sans 3';font-weight:700;font-display:swap;src:url(recit/polices/source-sans-3-latin-700-normal.woff2) format('woff2')}
+
+:root{
+  color-scheme:light;
+  --fond:#f7f3ec; --carte:#fffdf9; --encre:#2b2622; --doux:#63594f; --filet:#ddd3c5;
+  --rouge:#9e2a23; --rouge2:#7f1f19; --brun:#3a322b; --sable:#e6dac7; --sable2:#cdbb9f;
+  --titre:'Crimson Pro',Georgia,'Times New Roman',serif;
+  --texte:'Source Sans 3','Source Sans Pro',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:16px}
+body{margin:0;background:var(--fond);color:var(--encre);font:400 17px/1.58 var(--texte);overflow-x:clip}
+h1,h2,h3,h4{font-family:var(--titre);font-weight:600;line-height:1.14;margin:0;text-wrap:balance}
+p{margin:0 0 .85em}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--rouge)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+sup{font-size:.68em;line-height:0}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #1f5f8b;outline-offset:2px;border-radius:3px}
+[tabindex="-1"]:focus{outline:0}
+main:focus{outline:0}
+.large{width:min(1200px,100% - 40px);margin-inline:auto}
+.lu-seul{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.saut{position:absolute;left:-999px;top:0;background:#fff;padding:12px 18px;z-index:3000}
+.saut:focus{left:8px;top:8px}
+
+/* boutons et champs */
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:9px 18px;border-radius:5px;border:1px solid var(--rouge);background:var(--rouge);color:#fff;font-weight:700;text-decoration:none;line-height:1.25;text-align:center}
+.bt:hover{background:var(--rouge2)}
+.bt.clair{background:var(--carte);color:var(--rouge);border-color:var(--sable2)}
+.bt.clair:hover{background:#fff;border-color:var(--rouge)}
+.champ{color:var(--encre);width:100%;min-height:46px;padding:9px 13px;border:1px solid var(--sable2);border-radius:5px;background:#fff;font-size:17px}
+.champ::placeholder{color:#75695d;opacity:1}
+
+/* en-tête */
+.hd{background:var(--brun);color:#f6eee1}
+.hd .large{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:15px}
+.mq{color:#fff;text-decoration:none;display:block}
+.mq b{display:block;font:600 30px/1.06 var(--titre);white-space:nowrap}
+.mq span{display:block;font-size:16px;line-height:1.35;color:#e0d3c1;margin-top:4px}
+.hd form{display:flex;gap:8px;width:390px}
+.hd form .bt{background:#5a4d42;border-color:#7b6b5a}
+.hd form .bt:hover{background:#6c5d50}
+.etq{display:inline-block;margin-left:10px;vertical-align:middle;font:700 13px/1 var(--texte);color:#f6eee1;border:1px solid #a89a8a;border-radius:3px;padding:4px 7px}
+.hd .outils{display:none;gap:8px}
+.mn{background:var(--rouge)}
+.mn .large{display:flex}
+.mn a{display:flex;align-items:center;min-height:58px;padding:0 22px;color:#fff;text-decoration:none;font-weight:700;font-size:18.5px}
+.mn a:first-child{margin-left:-22px}
+.mn a:hover{background:var(--rouge2)}
+.mn a[aria-current]{background:var(--fond);color:var(--rouge)}
+
+/* accueil */
+.hero{position:relative;color:#fff;background:#2a211b;overflow:hidden;display:flex;align-items:flex-end;min-height:min(600px,74vh)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 30%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(24,18,14,.94) 0%,rgba(24,18,14,.88) 40%,rgba(24,18,14,.12) 72%),linear-gradient(180deg,rgba(24,18,14,0) 62%,rgba(24,18,14,.7) 100%)}
+.hero .large{position:relative;z-index:1;padding-block:44px 130px}
+.hero h1{font-size:clamp(28px,2.7vw,38px);line-height:1.17;max-width:15.6em}
+.hero p{font-size:clamp(18px,1.45vw,20px);line-height:1.5;max-width:31em;margin:16px 0 0}
+.hero small{display:block;margin-top:14px;font-size:14px;line-height:1.4;color:#e6dccd;max-width:44em}
+.hero small a{color:#fff}
+.portes{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:18px;margin-top:-92px}
+.porte{background:var(--carte);border-radius:7px;padding:22px 24px 24px;box-shadow:0 8px 26px rgba(40,20,10,.2);display:flex;flex-direction:column}
+.porte h2{font-size:28px}
+.porte p{color:var(--doux);line-height:1.45;margin:7px 0 16px}
+.porte>:last-child{margin-top:auto}
+.porte.un{background:var(--rouge);color:#fff}
+.porte.un p{color:#fbe6e2}
+.porte.un .bt{background:#fff;color:var(--rouge);border-color:#fff}
+.porte.un .bt:hover{background:#fbeeea}
+.porte.un .autre{color:#fff;margin-top:12px;align-self:flex-start;padding:4px 0}
+.porte form{display:flex;gap:8px}
+.bloc{padding-block:44px 8px}
+.bloc>h1{font-size:clamp(32px,3.4vw,44px)}
+.bloc>h2,.bloc .tt2{font-size:clamp(27px,2.6vw,34px)}
+.bloc>.intro{font-size:18.5px;color:var(--doux);margin:8px 0 22px;max-width:none}
+.eps{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px}
+.eps li{border-top:1px solid var(--filet)}
+.eps a{display:grid;grid-template-columns:132px minmax(0,1fr);gap:18px;padding:16px 0;text-decoration:none;color:inherit;height:100%}
+.eps img{width:132px;height:96px;object-fit:cover;border-radius:4px}
+.eps h3{font-size:23px}
+.eps a:hover h3{color:var(--rouge)}
+.eps .da::first-letter{text-transform:uppercase}
+.eps .da{color:var(--doux);font-size:15.5px;line-height:1.4;margin:2px 0 5px}
+.eps .qu{margin:0;line-height:1.4}
+.eps .vu{color:var(--rouge);font-weight:600}
+.fils{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.fils a{display:block;height:100%;background:var(--carte);border:1px solid var(--filet);border-radius:6px;padding:17px 20px;text-decoration:none;color:inherit}
+.fils a:hover{border-color:var(--rouge)}
+.fils h3{font-size:22px;color:var(--rouge)}
+.fils p{margin:6px 0 8px;line-height:1.45}
+.fils small{color:var(--doux);font-size:15px}
+
+/* bande du temps */
+.bande{background:var(--carte);border-bottom:1px solid var(--filet);padding-block:12px}
+.bande ol{list-style:none;margin:0;padding:0;display:grid;gap:3px}
+.reg{grid-template-columns:repeat(11,minmax(0,1fr));font-size:14px;line-height:1.3;text-align:center}
+.reg li{padding:3px 2px;border-radius:3px;background:#efe7d9}
+.reg .cb{background:var(--brun);color:#f6eee1}.reg .it{background:#dcc9a8}.reg .al{background:#c9a9a0}
+.seg{grid-template-columns:repeat(11,minmax(0,1fr));margin-top:4px!important}
+.seg a{display:flex;align-items:center;justify-content:center;min-height:40px;border-radius:3px;background:#f1eade;color:var(--doux);font-weight:600;text-decoration:none;font-size:16px}
+.seg a:hover{background:#e3d5bf;color:var(--encre)}
+.seg a.lu{background:#dccdb6;color:var(--encre)}
+.seg a[aria-current]{background:var(--rouge);color:#fff}
+.seg .ct{display:none}
+.bande p{margin:9px 0 0;font-size:15.5px;line-height:1.35;color:var(--doux);display:none}
+
+/* épisode : tête et onglets */
+.tete{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px 56px;padding-block:32px 26px;align-items:start}
+.sur{color:var(--rouge);font-weight:600;font-size:16.5px;line-height:1.4;margin:0 0 4px}
+.tete h1{font-size:clamp(33px,3.9vw,50px);line-height:1.06}
+.tete .q{font:italic 400 clamp(22px,2vw,26px)/1.3 var(--titre);margin:12px 0 14px;color:var(--brun)}
+.tete .chap{font-size:19px;line-height:1.58;margin:0}
+.somm{background:var(--carte);border:1px solid var(--filet);border-radius:7px;padding:16px 20px 12px}
+.somm h2{font-size:20px;margin-bottom:5px}
+.somm ol{margin:0;padding:0;list-style:none}
+.somm a{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-top:1px solid var(--filet);color:var(--encre);text-decoration:none;line-height:1.3}
+.somm li:first-child a{border-top:0}
+.somm a:hover b{color:var(--rouge)}
+.somm b{font-weight:600}
+.somm span{color:var(--doux);font-size:15px;text-align:right;flex:0 1 42%}
+.ong{border-bottom:1px solid var(--sable2)}
+.ong [role=tablist]{display:flex;gap:4px;margin-bottom:-1px}
+.ong a{display:flex;align-items:center;min-height:48px;padding:0 22px;font-weight:700;color:var(--doux);text-decoration:none;border:1px solid transparent;border-bottom:0;border-radius:6px 6px 0 0}
+.ong a:hover{color:var(--rouge)}
+.ong a[aria-selected=true]{background:var(--fond);border-color:var(--sable2);color:var(--rouge)}
+
+/* le récit : texte et carte */
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:52px;align-items:start}
+.sc{padding-block:34px 16px;border-bottom:1px solid var(--filet);scroll-margin-top:0}
+.sc h2{font-size:clamp(28px,2.7vw,36px);margin:0 0 12px}
+.sc p.t,.fin p.t{font-size:18.5px;line-height:1.63;margin-bottom:.95em}
+.sc .phm{display:none}
+.nom,.def{color:inherit;text-decoration:none;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.nom{border-bottom:2px solid var(--sable2)}
+.nom:hover{border-color:var(--rouge);color:var(--rouge)}
+.def{border-bottom:2px dotted var(--rouge)}
+.def:hover{color:var(--rouge)}
+.n{position:relative;background:none;border:0;font:700 13px/1 var(--texte);vertical-align:super;color:var(--rouge);padding:0 1px;margin:0}
+.ins{white-space:nowrap}
+.n::after{content:"";position:absolute;inset:-14px -7px}
+.n:hover{text-decoration:underline}
+.n[aria-expanded=true],.def[aria-expanded=true]{background:#f0dfd2;border-radius:3px}
+.enc{position:relative;background:var(--carte);border:1px solid var(--sable2);border-radius:6px;padding:13px 48px 13px 18px;margin:-4px 0 18px;font-size:16.5px;line-height:1.5;box-shadow:0 4px 14px rgba(40,20,10,.08)}
+.enc b{font-family:var(--titre);font-weight:600;font-size:20px;line-height:1.2;display:block;margin-bottom:3px}
+.enc p{margin:0 0 .45em}.enc p:last-child{margin:0}
+.enc ol{margin:0;padding-left:1.5em}.enc li{margin-bottom:.4em}
+.fx{position:absolute;right:4px;top:4px;width:44px;height:44px;border:0;background:none;font-size:25px;line-height:1;color:var(--doux);border-radius:5px}
+.fx:hover{color:var(--rouge)}
+.bas{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin:4px 0 8px}
+.st{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15.5px;line-height:1.25;color:var(--encre);background:none;border:0;padding:0;text-align:left}
+button.st,.src{min-height:40px}
+.st i{flex:none;width:13px;height:13px;border-radius:50%;background:#4d7a4c;border:2px solid #4d7a4c}
+.st.recouper i{background:transparent;border-color:#b0741a}
+.st.discute i{background:linear-gradient(90deg,var(--rouge) 50%,transparent 50%);border-color:var(--rouge)}
+.st.temoignage i{background:#3b6a8f;border-color:#3b6a8f;border-radius:3px}
+button.st:hover{color:var(--rouge);text-decoration:underline}
+.src{background:none;border:0;padding:0;color:var(--rouge);font-weight:600;font-size:15.5px;text-decoration:underline;text-underline-offset:3px}
+.cote{position:sticky;top:14px;height:calc(100vh - 28px);height:calc(100dvh - 28px);max-height:880px;display:flex;flex-direction:column;gap:12px;padding-top:20px}
+.boite{position:relative;flex:1 1 auto;min-height:220px;border-radius:7px;overflow:hidden;border:1px solid var(--sable2);background:#ece5d8}
+.mp{position:absolute;inset:0;background:#ece5d8}
+.leg{font-size:14.5px;line-height:1.4;color:var(--doux);margin:-4px 0 0}
+.phd{flex:none;margin:0}
+.phd img{width:100%;height:auto;max-height:42vh;object-fit:cover;object-position:50% 42%;border-radius:5px}
+.phd.haut img{object-fit:contain;background:var(--sable)}
+.phd figcaption,.phm figcaption{font-size:14.5px;line-height:1.4;color:var(--doux);padding-top:6px}
+.cr{display:block;font-size:13.5px}
+.bp{position:absolute;right:10px;bottom:10px;z-index:900;min-height:40px;padding:6px 13px;background:var(--carte);border:1px solid var(--sable2);border-radius:5px;font-weight:600;font-size:15px;box-shadow:0 2px 8px rgba(0,0,0,.22)}
+.bp:hover{border-color:var(--rouge);color:var(--rouge)}
+.replie{display:none}
+.boite.plein{position:fixed;inset:0;z-index:2500;border-radius:0;border:0}
+.fin{padding-block:30px 10px}
+.fin h2{font-size:29px;margin-bottom:10px}
+.rep{background:var(--carte);border:1px solid var(--sable2);border-radius:7px;padding:22px 26px 14px;margin-bottom:28px}
+.suite{display:grid;grid-template-columns:170px minmax(0,1fr);gap:22px;background:var(--brun);color:#fff;border-radius:7px;overflow:hidden;text-decoration:none;margin:30px 0 14px}
+.suite img{width:100%;height:100%;min-height:150px;object-fit:cover}
+.suite div{padding:18px 20px 18px 0}
+.suite span{color:#e0d3c1}.suite b{display:block;font:600 28px/1.12 var(--titre);margin:2px 0 6px}
+.suite:hover b{text-decoration:underline;text-underline-offset:4px}
+.puces{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-wrap:wrap;gap:9px}
+.puces a,.puces button{display:inline-flex;align-items:center;min-height:42px;padding:6px 15px;border:1px solid var(--sable2);background:var(--carte);border-radius:22px;text-decoration:none;color:var(--encre);font-weight:600;font-size:16px;line-height:1.25}
+.puces a:hover,.puces button:hover{border-color:var(--rouge);color:var(--rouge)}
+
+/* marques de la carte */
+.mk{pointer-events:none}
+.mk .pt{position:absolute;left:0;top:0;transform:translate(-50%,-50%);border-radius:50%}
+.pt.on{width:20px;height:20px;background:var(--rouge);border:3px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.5)}
+.pt.se{width:12px;height:12px;background:#fffdf9;border:3px solid var(--brun)}
+.pt.vi{width:6px;height:6px;background:#5d5148}
+.pt.au{width:13px;height:13px;background:#8a7560;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.35);pointer-events:auto;cursor:pointer}
+.pt.au::after{content:"";position:absolute;inset:-9px}
+.pt.au:hover{background:var(--rouge)}
+.pt.gr{background:#6b5a4b;border:2px solid #fff;width:14px;height:14px;pointer-events:auto;cursor:pointer}
+.pt.me{background:#1f1b18;border:2px solid #fff;width:12px;height:12px;border-radius:2px;pointer-events:auto;cursor:pointer}
+.pt.on.cl{pointer-events:auto;cursor:pointer}
+.pt.nb{width:29px;height:29px;font:700 14.5px/23px var(--texte);color:#fff;text-align:center;font-style:normal}
+.pt.on.cl::after{content:"";position:absolute;inset:-9px}
+.pt.vif{background:#fff!important;border-color:var(--rouge)!important;color:var(--rouge)!important;box-shadow:0 0 0 5px rgba(158,42,35,.35)}
+.et{position:absolute;left:0;top:0;white-space:nowrap;font:600 15px/1.2 var(--texte);padding:3px 8px;border-radius:4px;background:#fffdf9;color:var(--encre);box-shadow:0 1px 5px rgba(0,0,0,.3)}
+.et.se{font-size:14px;font-weight:600}
+.et.vi{background:none;box-shadow:none;padding:0 2px;font-weight:600;font-size:13.5px;color:#4b4038;text-shadow:0 0 3px #f6f0e4,0 0 3px #f6f0e4,0 0 5px #f6f0e4,0 0 2px #f6f0e4}
+.et.de{background:none;box-shadow:none;padding:0;font:400 17px/1 var(--titre);letter-spacing:.14em;color:#8d7c69;transform:translate(-50%,-50%);text-shadow:0 0 4px #f6f0e4,0 0 4px #f6f0e4}
+.fl{transition:opacity .6s}
+.leaflet-container{font:400 15px/1.45 var(--texte);background:#ece5d8}
+.leaflet-bar a{width:40px!important;height:40px!important;line-height:38px!important;font-size:22px!important;color:var(--encre)}
+.leaflet-control-attribution{font-size:12px!important;background:rgba(255,253,249,.8)!important;color:var(--doux)}
+.leaflet-control-scale-line{background:rgba(255,253,249,.8);border-color:#6a6057;color:#3a322b;font-size:12px;text-shadow:none}
+.leaflet-popup-content{margin:14px 18px;font-size:16px;line-height:1.45}.leaflet-popup-content b{font:600 19px/1.2 var(--titre);display:block;margin-bottom:3px}
+.leaflet-popup-content ul{margin:4px 0 0;padding-left:1.1em}
+.leaflet-popup-content-wrapper{border-radius:6px;background:var(--carte);color:var(--encre)}
+
+/* approfondir et sources */
+.pan{padding-block:30px 20px}
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;list-style:none;margin:16px 0 34px;padding:0}
+.cases>li{background:var(--carte);border:1px solid var(--filet);border-radius:6px;padding:17px 20px;display:flex;flex-direction:column}
+.cases h3{font-size:21.5px;line-height:1.2}
+.cases p{margin:7px 0 10px;line-height:1.5}
+.cases a.v,.cases .v{margin-top:auto;font-weight:600}
+.cases small{color:var(--doux);display:block;font-size:14.5px}
+.tb{border-top:1px solid var(--sable2);margin:16px 0 36px}
+.tb>div{display:grid;grid-template-columns:minmax(0,1.15fr) 232px minmax(0,1.25fr);gap:8px 26px;padding:13px 0;border-bottom:1px solid var(--filet);align-items:start}
+.tb p{margin:0}
+.notes{columns:2;column-gap:44px;margin:16px 0 20px;padding-left:0;list-style:none;font-size:16px;line-height:1.5}
+.notes li{break-inside:avoid;padding:0 0 10px 2.1em;position:relative;overflow-wrap:anywhere}
+.notes li>b{position:absolute;left:0;color:var(--rouge)}
+
+/* lieux */
+.fl2{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:12px;align-items:end;margin-bottom:12px}
+.fl2 label,.lab{font-weight:600;font-size:16px;display:block;margin-bottom:5px}
+.combo{position:relative}
+.liste{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:1500;background:#fff;border:1px solid var(--sable2);border-radius:6px;box-shadow:0 12px 30px rgba(40,20,10,.22);margin:0;padding:5px;list-style:none;max-height:330px;overflow:auto;color:var(--encre)}
+.liste li{padding:10px 12px;border-radius:4px;cursor:pointer;line-height:1.25}
+.liste li small{color:var(--doux);margin-left:6px;font-size:15px}
+.liste li[aria-selected=true],.liste li:hover{background:#f1e6d6}
+.pres{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);gap:34px;align-items:start;margin-top:16px}
+.pres .crt{position:sticky;top:14px}
+.pres .boite{height:min(620px,calc(100vh - 110px))}
+.boite.plein{height:auto!important}
+.res{list-style:none;margin:10px 0 26px;padding:0}
+.res>li{border-top:1px solid var(--filet)}
+.res a.l{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;padding:12px 0;text-decoration:none;color:inherit}
+.res a.l img{width:96px;height:70px;object-fit:cover;border-radius:4px}
+.res a.l b{font:600 20.5px/1.2 var(--titre);display:block}
+.res a.l:hover b{color:var(--rouge)}
+.res span{color:var(--doux);font-size:15.5px;line-height:1.4;display:block}
+.res details{padding:2px 0}
+.res summary{cursor:pointer;padding:10px 0;line-height:1.35;font-weight:600}
+.res summary span{font-weight:400}
+.res details>div{padding:0 0 12px 1.1em;font-size:16px}
+.res details p{margin:0 0 .5em}
+.res details ul{margin:0;padding-left:1.1em;line-height:1.45}
+.res details li{margin-bottom:5px}
+.compte{font-size:16px;color:var(--doux);font-family:var(--texte);font-weight:400}
+.avis{background:#f1e6d6;border-radius:6px;padding:12px 16px;font-size:16px;line-height:1.45;margin:0 0 20px}
+
+/* personnes, dossiers, chemins */
+.gens{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.gens a{display:block;height:100%;background:var(--carte);border:1px solid var(--filet);border-radius:6px;padding:15px 18px;text-decoration:none;color:inherit;line-height:1.4}
+.gens a:hover{border-color:var(--rouge)}
+.gens b{font:600 20.5px/1.15 var(--titre);display:block;margin-bottom:4px}
+.gens a:hover b{color:var(--rouge)}
+.gens span{font-size:16px;color:var(--doux)}
+.cotea{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);grid-template-rows:auto 1fr;grid-template-areas:"a b" "c b";gap:22px 44px;align-items:start}
+.za{grid-area:a}.zb{grid-area:b;position:sticky;top:14px}.zc{grid-area:c}
+.cotea .boite{height:min(660px,calc(100vh - 100px))}
+.cotea .leg{margin-top:8px}
+.cotea h1{font-size:clamp(32px,3.4vw,44px)}
+.cotea .ro{font-size:19px;color:var(--doux);margin:5px 0 14px}
+.cotea .tx{font-size:18.5px;line-height:1.6}
+.cotea .etapes{margin-top:8px}
+.cotea.tous{grid-template-columns:minmax(0,1fr) minmax(0,2.1fr)}
+.cotea.tous h2{font-size:clamp(27px,2.6vw,34px)}
+.cotea.tous .fils{grid-template-columns:minmax(0,1fr);margin-top:12px}
+.etapes{list-style:none;margin:14px 0 22px;padding:0}
+.etapes li{border-top:1px solid var(--filet)}
+.etapes a{display:grid;grid-template-columns:118px minmax(0,1fr);gap:16px;padding:13px 0;text-decoration:none;color:inherit}
+.etapes img{width:118px;height:84px;object-fit:cover;border-radius:4px}
+.etapes b{font:600 21px/1.18 var(--titre);display:block;margin:1px 0 3px}
+.etapes a:hover b{color:var(--rouge)}
+.etapes span{display:block;color:var(--doux);font-size:15.5px;line-height:1.4}
+.etapes p{margin:0;line-height:1.45}
+.srcs{font-size:16px;line-height:1.5;color:var(--doux)}
+.srcs ul{margin:4px 0 0;padding-left:1.2em}
+.dos{list-style:none;margin:18px 0 34px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.dos li{background:var(--carte);border:1px solid var(--filet);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.dos img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.dos div{padding:14px 17px 16px;display:flex;flex-direction:column;flex:1}
+.dos h3{font-size:21px}.dos p{margin:6px 0 10px;font-size:16px;line-height:1.45}
+.dos .v{margin-top:auto;font-weight:600;font-size:16px}
+.dos small{display:block;color:var(--doux);font-size:15px;margin-bottom:8px}
+.lex{margin:20px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px}
+.lex>div{border-top:1px solid var(--filet);padding:15px 0 9px;scroll-margin-top:12px}
+.lex h2{font-size:22px}.lex p{margin:4px 0 6px}
+.lex .ici{background:#f1e6d6;margin-inline:-14px;padding-inline:14px;border-radius:6px}
+.deux{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 48px}
+.deux h2{font-size:26px;margin:22px 0 8px}.deux ul{margin:0 0 1em;padding-left:1.15em}.deux li{margin-bottom:.5em}
+.deux dl{margin:0}.deux dt{margin-top:10px}.deux dd{margin:2px 0 0}
+mark{background:#f3dca6;color:inherit;border-radius:2px;padding:0 1px}
+
+/* découvertes et visite d'un ouvrage */
+.decs{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
+.dec{background:var(--carte);border:1px solid var(--filet);border-radius:7px;overflow:hidden;scroll-margin-top:16px}
+.dec>img{width:100%;aspect-ratio:3/2;object-fit:cover;object-position:50% 38%}
+.dec>div{padding:17px 20px 20px}
+.dec h3{font-size:23px;line-height:1.2;margin-bottom:13px;min-height:2.4em}
+.dec .bt{min-height:42px;padding:7px 16px}
+.dec .rp{margin-top:14px;padding-top:14px;border-top:1px solid var(--filet)}
+.dec .rp p{line-height:1.52}.dec .rp p:last-child{margin:0;color:var(--doux);line-height:1.4}
+.dec .v{font-weight:600}
+.porte .grand{font:600 21px/1.25 var(--titre);color:var(--encre)}
+.vst{margin:14px 0;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+.vst img{max-height:300px;object-position:50% 30%}
+.vst div{align-self:center;padding:22px 30px 22px 8px}
+.vst b{font-size:clamp(28px,3vw,40px);margin:4px 0 10px}
+.vis{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:34px}
+.vis li{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 44px;align-items:center}
+.vis li:nth-child(even)>img{order:2}
+.vis li:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+.vis img{width:100%;max-height:480px;object-fit:cover;border-radius:7px;border:1px solid var(--filet)}
+.vis h2{font-size:clamp(27px,2.7vw,36px);margin:2px 0 10px}
+.vis p{font-size:18.5px;line-height:1.6}
+.vis .cr{font-size:14.5px;line-height:1.4;color:var(--doux);margin:0}
+.vis .num{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:var(--rouge);color:#fff;font-weight:700;font-size:18px}
+
+/* volet d'une personne */
+dialog{border:0;padding:0;color:var(--encre);background:var(--carte)}
+dialog::backdrop{background:rgba(30,20,12,.45)}
+#volet{position:fixed;inset:0 0 0 auto;width:min(500px,94vw);height:100%;max-height:none;max-width:none;margin:0;padding:26px 30px 30px;overflow:auto;box-shadow:-10px 0 34px rgba(30,15,5,.3)}
+#volet h2{font-size:30px;padding-right:46px}
+#volet .ro{color:var(--doux);font-size:17.5px;margin:4px 0 12px;line-height:1.4}
+#volet h3{font-size:20px;margin:18px 0 2px}
+#volet .etapes a{grid-template-columns:minmax(0,1fr);padding:10px 0}
+#volet .etapes b{font-size:19px}
+#volet .fx{right:12px;top:14px}
+.rang{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 4px}
+
+/* barre du bas : scène en cours ou chemin suivi */
+.barre{position:fixed;left:0;right:0;bottom:0;z-index:1200;background:var(--brun);color:#fff;box-shadow:0 -4px 18px rgba(30,15,5,.28);padding-bottom:env(safe-area-inset-bottom,0)}
+.barre .large{display:flex;align-items:center;gap:12px;min-height:58px}
+.barre a,.barre button{flex:none;display:flex;align-items:center;justify-content:center;min-width:48px;height:44px;border:1px solid #7b6b5a;border-radius:5px;background:#4b4138;color:#fff;text-decoration:none;font-weight:600;padding:0 13px}
+.barre a:hover,.barre button:hover{background:#5d5146}
+.barre a[aria-disabled]{opacity:.4;pointer-events:none}
+.barre p{flex:1;margin:0;line-height:1.25;font-size:16px}
+.barre p small{display:block;color:#e0d3c1;font-size:14px}
+.barre.scene{display:none}
+.avance{height:3px;background:#5d5146}.avance i{display:block;height:100%;background:#e0b9a0;transition:width .3s}
+
+/* pied */
+.pied{background:var(--brun);color:#e8ddcd;margin-top:54px;padding-block:28px 34px;font-size:16px}
+.pied .large{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(2,minmax(0,1fr));gap:20px 48px}
+.pied p{margin:0;line-height:1.5}.pied ul{list-style:none;margin:0;padding:0}
+.pied a{color:#fff;display:inline-block;padding:5px 0}
+body.avec-barre .pied{padding-bottom:104px}
+
+@media(max-width:1180px){
+  .gens,.dos{grid-template-columns:repeat(3,minmax(0,1fr))}.decs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .duo{gap:34px}.mn a{padding:0 18px}.mn a:first-child{margin-left:-18px}
+}
+@media(max-width:900px){
+  body{font-size:17px}
+  .large{width:calc(100% - 36px)}
+  .hd .large{padding-block:11px;gap:12px}
+  .mq b{font-size:clamp(19px,5.4vw,24px);white-space:normal;max-width:9.6em}.mq span{display:none}.etq{margin-left:0;margin-top:4px;padding:3px 6px}
+  .hd form{display:none}.hd .outils{display:flex}
+  .hd .outils button,.hd .outils a{min-height:44px;display:flex;align-items:center;padding:0 11px;border:1px solid #a89a8a;border-radius:5px;background:none;color:#fff;text-decoration:none;font-weight:600;font-size:16px}
+  .mn{display:none}.mn.ouvert{display:block}
+  .mn .large{flex-direction:column;padding-block:4px}
+  .mn a,.mn a:first-child{min-height:50px;margin:0 -18px;padding:0 18px;border-top:1px solid rgba(255,255,255,.22)}
+  .mn a:first-child{border-top:0}
+  .hero{min-height:0;display:block}
+  .hero>img{position:relative;inset:auto;height:min(36vh,340px);object-position:58% 36%}
+  .hero::after{inset:0;background:linear-gradient(180deg,rgba(24,18,14,0) 0,rgba(24,18,14,.1) 70px,#2a211b min(36vh,340px))}
+  .hero .large{margin-top:-104px;padding-block:0 20px}
+  .hero .gd{display:none}.hero p{margin-top:12px;font-size:17px}.hero small{margin-top:10px;font-size:13px}
+  .hero h1{font-size:clamp(24px,6.2vw,34px);max-width:none}.hero p{max-width:none}
+  .portes{grid-template-columns:minmax(0,1fr);margin-top:18px;gap:14px}
+  .eps,.fils,.cases,.lex,.deux,.pres,.tete,.pied .large{grid-template-columns:minmax(0,1fr)}
+  .fils{gap:12px}
+  .cotea,.cotea.tous{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"a" "b" "c";gap:18px}
+  .zb{position:static}.cotea .boite{height:min(330px,46vh)}
+  .gens,.dos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .vis{gap:26px}.vis li,.vis li:nth-child(even){grid-template-columns:minmax(0,1fr);gap:12px}.vis li:nth-child(even)>img{order:0}.vis p{font-size:18px}
+  .vst{grid-template-columns:minmax(0,1fr)}.vst img{height:200px;max-height:none}.vst div{padding:16px 20px 20px}
+  .reg,.seg .lg{display:none!important}.seg .ct{display:inline;font-size:13.5px}.seg a{min-height:44px;padding:0}.bande p{display:block}
+  .bande{padding-block:8px 10px}
+  .tete{padding-block:20px 18px;gap:20px}
+  .tete .chap{font-size:18px}
+  .ong [role=tablist]{gap:0}.ong a{flex:1;justify-content:center;text-align:center;padding:7px 6px;font-size:16px;line-height:1.2}
+  .duo{grid-template-columns:minmax(0,1fr);gap:0}
+  .cote{order:-1;top:0;height:auto;max-height:none;padding:0;margin-inline:-18px;gap:0;z-index:1000;background:var(--fond);box-shadow:0 4px 14px rgba(40,20,10,.16)}
+  .cote .boite{flex:none;height:30vh;height:30dvh;min-height:190px;border-radius:0;border-width:0 0 1px}
+  .cote .boite.plein{height:auto}
+  .cote.plie .boite{display:none}
+  .cote .leg,.phd{display:none}
+  .replie{display:flex;position:absolute;left:10px;bottom:10px;z-index:900;right:auto}
+  .cote.plie .replie{position:static;width:100%;justify-content:center;border-radius:0;border-width:0 0 1px;box-shadow:none}
+  .boite:not(.plein) .leaflet-bottom.leaflet-left{top:0;bottom:auto}
+  .boite:not(.plein) .leaflet-control-scale{display:none}.boite:not(.plein) .leaflet-control-attribution{margin:0!important;border-radius:0 0 4px 0}
+  .sc{padding-block:24px 14px}
+  .sc p.t,.fin p.t{font-size:18px;line-height:1.58}
+  .sc .phm{display:block;margin:2px 0 14px}.phm img{width:100%;max-height:min(44vh,420px);object-fit:cover;border-radius:5px}
+  .rep{padding:18px 18px 8px}
+  .suite{grid-template-columns:minmax(0,1fr);gap:0}.suite img{height:150px}.suite div{padding:14px 18px 18px}
+  .tb>div{grid-template-columns:minmax(0,1fr);gap:5px}
+  .notes{columns:1}
+  .fl2{grid-template-columns:minmax(0,1fr)}
+  .pres{gap:18px}.pres .crt{position:static;order:-1}.pres .boite{height:min(340px,46vh)}
+  .barre.scene{display:block}.barre .large{width:calc(100% - 20px);gap:9px}
+  .barre.fil .mot{display:none}
+  #volet{inset:auto 0 0 0;width:100%;height:auto;max-height:84vh;max-height:84dvh;border-radius:14px 14px 0 0;padding:20px 20px 26px}
+  .pied{margin-top:34px}
+}
+@media(max-width:620px){.decs{grid-template-columns:minmax(0,1fr)}.dec h3{min-height:0}}
+@media(max-width:560px){
+  .gens,.dos{grid-template-columns:minmax(0,1fr)}
+  .eps a{grid-template-columns:96px minmax(0,1fr);gap:14px}.eps img{width:96px;height:84px}
+  .eps h3{font-size:21px}
+  .somm a{display:block}.somm span{display:block;text-align:left}
+  .seg{gap:2px!important}.seg a{font-size:14.5px}
+  .etapes a{grid-template-columns:88px minmax(0,1fr);gap:13px}.etapes img{width:88px;height:70px}
+}
+@media(min-width:901px) and (max-height:700px){.phd{display:none}.sc .phm{display:block;margin:0 0 16px}.phm img{width:100%;max-height:300px;object-fit:cover;object-position:50% 42%;border-radius:5px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
-<div class="hd"><div class="large"><a class="marque" href="index.html">La ligne Maginot des Alpes<small>Du Petit-Saint-Bernard à Menton, 1928-1945</small></a><form class="chr" role="search" action="hommes.html"><input type="search" name="q" placeholder="Un ouvrage, un nom, un lieu" aria-label="Rechercher dans le site" autocomplete="off"><ul hidden></ul></form></div></div>
-<nav class="mn" aria-label="Rubriques"><div class="large"><button class="mb" type="button" aria-expanded="false"><i></i>Menu<span>Accueil</span></button><ul><li><a href="index.html" aria-current="page">Accueil</a></li><li><a href="carte.html">La carte</a></li><li><a href="vu-du-ciel.html">Vu du ciel</a></li><li class="sous"><a href="chapitres.html">Chapitres</a><button class="fl2" type="button" aria-label="Afficher les chapitres" aria-expanded="false"></button><div class="vol"><div class="large"><div class="gv"><b>Avant juin 1940</b><a href="fortifier-les-alpes.html"><img src="photos/v/agaisen-interieur-1.webp" alt="" loading="lazy">Fortifier les Alpes</a><a href="genie-et-telepheriques.html"><img src="photos/v/telepherique-caurres-nacelle-1.webp" alt="" loading="lazy">Le génie et les téléphériques</a><a href="eclaireurs-skieurs.html"><img src="photos/v/ses-du-73e-baf-autour-de-restefond-printemps-1940.webp" alt="" loading="lazy">Les éclaireurs-skieurs</a></div><div class="gv dbl"><b>Juin 1940</b><a href="savoie.html"><img src="photos/v/fort-de-la-turra-1.webp" alt="" loading="lazy">La Savoie</a><a href="brianconnais.html"><img src="photos/v/janus-vue-aerienne-du-fort.webp" alt="" loading="lazy">Le Briançonnais</a><a href="queyras.html"><img src="photos/v/fort-queyras.webp" alt="" loading="lazy">Le Queyras</a><a href="ubaye.html"><img src="photos/v/capitaine-hyvert-et-ses-officiers-sur-la-tourelle-de-roche-l.webp" alt="" loading="lazy">L’Ubaye et Restefond</a><a href="alpes-maritimes.html"><img src="photos/v/sainte-agnes-vue-du-site.webp" alt="" loading="lazy">Les Alpes-Maritimes</a><a href="voreppe-et-le-rhone.html"><img src="photos/v/voreppe-canonniers-marins-canon-de-65.webp" alt="" loading="lazy">Voreppe et le Rhône</a></div><div class="gv"><b>De l’armistice à 1945</b><a href="occupation-italienne.html"><img src="photos/v/redoute-ruinee-garnison-2-juillet-1940.webp" alt="" loading="lazy">L’occupation italienne</a><a href="de-la-frontiere-a-la-resistance.html"><img src="photos/v/299e-ria-au-col-de-mirandol.webp" alt="" loading="lazy">De la frontière à la Résistance</a><a href="1944-1945-la-frontiere-reprise.html"><img src="photos/v/chasseurs-au-mont-froid-1945.webp" alt="" loading="lazy">1944-1945, la frontière reprise</a></div><div class="gv rg"><b>Les combats en relief</b><a href="juin-1940-jour-par-jour.html"><img src="relief/juin/menu.webp" alt="" loading="lazy">Juin 1940, jour par jour</a><a href="chaberton-en-relief.html"><img src="relief/menu.webp" alt="" loading="lazy">Le duel du Chaberton</a><a href="voreppe-en-relief.html"><img src="relief/voreppe/menu.webp" alt="" loading="lazy">Voreppe en relief</a><a href="mont-froid-en-relief.html"><img src="relief/mont-froid/menu.webp" alt="" loading="lazy">Le Mont-Froid en relief</a></div></div></div></li><li><a href="ouvrages.html">Les ouvrages</a></li><li><a href="hommes.html">Les hommes</a></li><li><a href="historiens.html">Les historiens</a></li><li><a href="photographies.html">Photographies</a></li><li><a href="sources.html">Sources</a></li><li><a href="contact.html">Contact</a></li></ul></div></nav>
-<main>
-<div class="ouverture"><img src="photos/janus-9.webp" alt="Une cloche rouillée au premier plan, des montagnes enneigées au fond" fetchpriority="high"><div class="large"><h1>La ligne Maginot des Alpes</h1><p>Les ouvrages, les hommes et les combats de la frontière italienne, racontés à partir des lieux et des sources.</p><p class="act"><a class="bt" href="carte.html">Ouvrir la carte</a><a class="bt clair" href="chapitres.html">Lire les chapitres</a></p><p class="credit">Des cloches blindées du Janus, face aux sommets de la frontière. <a href="https://forts-janus.fr/les-ouvrages/le-fort-janus" target="_blank" rel="noopener">forts-janus.fr</a>.</p></div></div>
-<div class="large">
-<div class="bloc intro"><div class="mots"><p class="chapo">En juin 1940, les 190 000 hommes de l’armée des Alpes font face aux armées italiennes : environ 450 000 hommes selon le ministère français de la Défense, 312 000 selon l’état-major italien. Depuis 1928, la France avait construit dans ces montagnes des forts de béton, des casemates et des avant-postes pour fermer les vallées qui mènent à Lyon, à Grenoble et à Nice. Du 21 au 24 juin, cette armée arrête aussi les Allemands devant Grenoble et Valence.</p>
-<p>Ce site réunit l’histoire de ces ouvrages, le récit des combats et les noms des hommes. Les <a href="chapitres.html">chapitres</a> racontent la construction, les téléphériques, les éclaireurs-skieurs, les cinq secteurs du front et la défense de Voreppe, puis l’occupation, la Résistance et les combats de 1945. La <a href="carte.html">carte</a> situe 151 ouvrages et 19 téléphériques. Le <a href="ouvrages.html">répertoire</a> décrit chacun d’eux. La page des <a href="hommes.html">hommes</a> rassemble 1 279 noms.</p>
-<p>La recherche reste ouverte. Des dates, des effectifs et des commandants varient d’une source à l’autre : les chapitres et les fiches le signalent.</p>
-<p class="sig">Un travail de Michel Thuillier, membre des Amis de l’Histoire du Pays Vizillois.</p><form action="hommes.html" class="cherche vite" data-vers="hommes.html"><h2>Retrouver un nom</h2><p>Un grand-père affecté dans un ouvrage, un officier cité dans un récit : la recherche porte sur les noms, les unités et les lieux.</p><label>Nom, unité ou lieu<input type="search" name="q" autocomplete="off" placeholder="Béraud, 83e bataillon, Menton"></label><button class="bt">Chercher</button></form></div>
-<div><a class="cc ptt hc" href="carte.html"><img src="cartes/vignette.webp" alt="Extrait de la carte interactive, des Alpes de Savoie à la Méditerranée" loading="lazy"><span class="cx"><b>La carte interactive</b><span>151 ouvrages, avant-postes et forts anciens, 19 téléphériques.</span><small>Ouvrir la carte</small></span></a><p class="credit cred">Fond de carte : IGN, Géoplateforme.</p></div></div>
-<div class="bloc"><div class="encart"><a href="chaberton-en-relief.html" tabindex="-1"><img src="relief/encart.webp" width="1360" height="850" alt="Les huit tours de la batterie alignées derrière la crête du Chaberton. Deux traits orangés descendent vers la troisième et la sixième." loading="lazy"></a><div><h2>Le duel du Chaberton, en relief</h2><p>Le 21 juin 1940, quatre mortiers français cachés derrière une crête mettent hors de combat six des huit tourelles de la batterie italienne du Chaberton, à plus de 3 100 mètres d’altitude.</p><p>Le relief mesuré par l’IGN et la carte de 1950 permettent de suivre la course des obus, de comprendre qui voyait quoi et de s’approcher des huit tours.</p><p><a class="bt" href="chaberton-en-relief.html">Ouvrir le relief</a></p><p class="credit">Image calculée. Les tourelles sont figurées et les traits orangés suivent l’arrivée des obus. IGN, INGV (TINITALY, CC BY 4.0).</p></div></div>
-<div class="ccs tr" style="margin-top:28px"><a class="cc" href="juin-1940-jour-par-jour.html"><img src="relief/juin/encart.webp" alt="Les Alpes en relief, de Lyon à Menton. Des flèches montrent les attaques le long de la frontière et au nord-ouest." loading="lazy"><span class="cx"><b>Juin 1940, jour par jour</b><span>Seize journées sur une seule carte, avec la frontière de l’époque, les attaques italiennes et l’arrivée des Allemands.</span><small>Ouvrir le relief</small></span></a><a class="cc" href="voreppe-en-relief.html"><img src="relief/voreppe/encart.webp" alt="La vallée de l&#x27;Isère à Voreppe. Des traits orangés suivent les obus, depuis Noyarey jusqu&#x27;à Moirans, au-dessus du Vercors." loading="lazy"><span class="cx"><b>Voreppe en relief</b><span>Des canons cachés derrière le Vercors tirent sur les blindés allemands rassemblés à Moirans, les 23 et 24 juin 1940.</span><small>Ouvrir le relief</small></span></a><a class="cc" href="mont-froid-en-relief.html"><img src="relief/mont-froid/encart.webp" alt="La crête du Mont-Froid sous la neige, au lever du jour. Un trait bleu montre l&#x27;avance des chasseurs." loading="lazy"><span class="cx"><b>Le Mont-Froid en relief</b><span>Une crête prise puis perdue par les chasseurs alpins, à plus de 2 800 mètres, sous la neige d’avril 1945.</span><small>Ouvrir le relief</small></span></a></div><p class="credit crel">Images calculées. Relief : IGN, INGV (TINITALY, CC BY 4.0). Carte de 1950 et photographies aériennes : IGN. Relief de « Juin 1940 » : produit à partir de Copernicus WorldDEM-90, © DLR e.V. 2010-2014 et © Airbus Defence and Space GmbH 2014-2018, fourni par l’Union européenne et l’Agence spatiale européenne dans le cadre de COPERNICUS. Tous droits réservés.</p></div>
-<div class="bloc"><div class="tete"><h2>Les chapitres</h2><p>Chacun a ses lieux, ses photographies, ses points discutés et ses sources.</p></div><div class="ccs huit"><a class="cc" href="fortifier-les-alpes.html"><img src="photos/v/agaisen-interieur-1.webp" alt="Longue galerie blanche avec des rails au sol et des robinets le long du mur" loading="lazy"><span class="cx"><b>Fortifier les Alpes</b><span>Les études des généraux, les choix de Paris, l’argent et les chantiers, de 1920 à 1940. Puis neuf lieux, de Bourg-Saint-Maurice à Menton.</span><small>9 lieux, 34 passages</small></span></a><a class="cc" href="genie-et-telepheriques.html"><img src="photos/v/telepherique-caurres-nacelle-1.webp" alt="Une nacelle rouillée entre deux rochers, la vallée en contrebas" loading="lazy"><span class="cx"><b>Le génie et les téléphériques</b><span>Sapeurs, électromécaniciens et téléphéristes. Une avalanche meurtrière en 1935, puis dix-neuf câbles tendus entre les vallées et les ouvrages.</span><small>12 lieux, 16 passages</small></span></a><a class="cc" href="eclaireurs-skieurs.html"><img src="photos/v/ses-du-73e-baf-autour-de-restefond-printemps-1940.webp" alt="Les éclaireurs-skieurs du 73e bataillon autour de Restefond, au printemps 1940" loading="lazy"><span class="cx"><b>Les éclaireurs-skieurs</b><span>Une quarantaine d’hommes par section, à ski ou à la corde. Du col du Midi à la mer, ils sont les premiers au contact en juin 1940.</span><small>14 lieux, 14 passages</small></span></a><a class="cc" href="savoie.html"><img src="photos/v/fort-de-la-turra-1.webp" alt="Un long mur en ruine sur une crête, un lac au loin" loading="lazy"><span class="cx"><b>La Savoie</b><span>La Redoute Ruinée, les ouvrages de Modane, la Turra et le Mont-Froid retiennent l’offensive italienne. La Haute-Maurienne est en partie occupée.</span><small>16 lieux, 20 passages</small></span></a><a class="cc" href="brianconnais.html"><img src="photos/v/janus-vue-aerienne-du-fort.webp" alt="Une caserne sans toit sur une crête rocheuse, une ville dans la vallée" loading="lazy"><span class="cx"><b>Le Briançonnais</b><span>Quatre mortiers contre la batterie du Chaberton, la route barrée à Montgenèvre jusqu’à l’armistice, un poste perdu au Chenaillet.</span><small>11 lieux, 16 passages</small></span></a><a class="cc" href="queyras.html"><img src="photos/v/fort-queyras.webp" alt="Un château et des casernes sur un rocher boisé" loading="lazy"><span class="cx"><b>Le Queyras</b><span>Aucun grand ouvrage, mais seize canons au sommet Bucher. Abriès encerclé tient le 21 juin et six hommes capturent cinquante-deux alpini.</span><small>10 lieux, 22 passages</small></span></a><a class="cc" href="ubaye.html"><img src="photos/v/capitaine-hyvert-et-ses-officiers-sur-la-tourelle-de-roche-l.webp" alt="Cinq hommes en béret sur une tourelle d&#x27;acier, devant des sommets enneigés" loading="lazy"><span class="cx"><b>L’Ubaye et Restefond</b><span>Trois ouvrages barrent la route de Larche. Des éclaireurs-skieurs sauvent Viraysse dans la neige. Huit soldats meurent dans la vallée.</span><small>11 lieux, 17 passages</small></span></a><a class="cc" href="alpes-maritimes.html"><img src="photos/v/sainte-agnes-vue-du-site.webp" alt="Un village perché, à côté d&#x27;un bloc de béton percé de créneaux" loading="lazy"><span class="cx"><b>Les Alpes-Maritimes</b><span>De Rimplas à la mer, la plus forte concentration d’ouvrages des Alpes. Au pont Saint-Louis, neuf hommes tiennent jusqu’à l’armistice.</span><small>13 lieux, 14 passages</small></span></a><a class="cc" href="voreppe-et-le-rhone.html"><img src="photos/v/voreppe-canonniers-marins-canon-de-65.webp" alt="Sept hommes debout devant des sacs de terre et des filets de camouflage" loading="lazy"><span class="cx"><b>Voreppe et le Rhône</b><span>Des canons de marine scellés dans le ciment, une nuit pour décider, des batteries venues de Corps : Grenoble n’est pas prise.</span><small>17 lieux, 24 passages</small></span></a><a class="cc" href="occupation-italienne.html"><img src="photos/v/redoute-ruinee-garnison-2-juillet-1940.webp" alt="Une colonne de soldats en béret, précédée d&#x27;un officier, passe devant une troupe casquée au pied du fort" loading="lazy"><span class="cx"><b>L’occupation italienne</b><span>Garnisons sorties en armes, ouvrages vidés de leurs canons, treize communes administrées par l’Italie, forts transformés en prisons.</span><small>16 lieux, 17 passages</small></span></a><a class="cc" href="de-la-frontiere-a-la-resistance.html"><img src="photos/v/299e-ria-au-col-de-mirandol.webp" alt="Le 299e régiment d&#x27;infanterie alpine au col de Mirandol" loading="lazy"><span class="cx"><b>De la frontière à la Résistance</b><span>Tom Morel, Jean Bulle, Alain Le Ray, Henri Girousse, Roland Costa de Beauregard : des officiers de juin 1940 passés aux maquis.</span><small>16 lieux, 13 passages</small></span></a><a class="cc" href="1944-1945-la-frontiere-reprise.html"><img src="photos/v/chasseurs-au-mont-froid-1945.webp" alt="Une dizaine de soldats casqués dans une tranchée enneigée" loading="lazy"><span class="cx"><b>1944-1945, la frontière reprise</b><span>Un hiver de patrouilles, l’assaut du Mont-Froid, l’Authion, l’Ubaye retrouvée, puis les derniers tirs de la ligne Maginot.</span><small>10 lieux, 17 passages</small></span></a></div></div>
-<div class="bloc" id="jours"><div class="tete"><h2>Juin 1940, jour par jour</h2><p>Quinze jours séparent la déclaration de guerre de l’Italie et le cessez-le-feu. L’offensive commence le 21 juin de la Savoie au Queyras. Elle s’étend le lendemain à l’Ubaye et à la côte. <a href="juin-1940-jour-par-jour.html">Suivre ces journées sur le relief</a>.</p></div><div class="jour"><div class="jj" role="tablist" aria-label="Jours de juin 1940"><button type="button" role="tab" id="jt10" aria-controls="jp10" aria-selected="false"><b>10</b><small>lundi</small></button><button type="button" role="tab" id="jt11" aria-controls="jp11" aria-selected="false"><b>11</b><small>mardi</small></button><button type="button" role="tab" id="jt13" aria-controls="jp13" aria-selected="false"><b>13</b><small>jeudi</small></button><button type="button" role="tab" id="jt14" aria-controls="jp14" aria-selected="false"><b>14</b><small>vendredi</small></button><button type="button" role="tab" id="jt17" aria-controls="jp17" aria-selected="false"><b>17</b><small>lundi</small></button><button type="button" role="tab" id="jt18" aria-controls="jp18" aria-selected="false"><b>18</b><small>mardi</small></button><button type="button" role="tab" id="jt20" aria-controls="jp20" aria-selected="false"><b>20</b><small>jeudi</small></button><button type="button" role="tab" id="jt21" aria-controls="jp21" aria-selected="true"><b>21</b><small>vendredi</small></button><button type="button" role="tab" id="jt22" aria-controls="jp22" aria-selected="false"><b>22</b><small>samedi</small></button><button type="button" role="tab" id="jt23" aria-controls="jp23" aria-selected="false"><b>23</b><small>dimanche</small></button><button type="button" role="tab" id="jt24" aria-controls="jp24" aria-selected="false"><b>24</b><small>lundi</small></button><button type="button" role="tab" id="jt25" aria-controls="jp25" aria-selected="false"><b>25</b><small>mardi</small></button></div>
-<div class="jp" role="tabpanel" id="jp10" aria-labelledby="jt10" hidden><div><h3>10 juin 1940 : l’Italie entre en guerre</h3><ul><li>L’Italie déclare la guerre à la France. Les troupes des Alpes gagnent leurs postes de combat.</li><li>À Montgenèvre, une lourde poutre d’acier barre la route à la tombée de la nuit. <a href="brianconnais.html#la-barriere-se-ferme">Lire le passage</a></li><li>À Menton, la barrière du pont Saint-Louis est fermée à 18 h 30. <a href="alpes-maritimes.html#la-barriere-du-pont-saint-louis">Lire le passage</a></li></ul></div><figure><img src="photos/pont-saint-louis-vue-ancienne.webp" alt="Un pont de pierre au pied d&#x27;une haute falaise" loading="lazy"><figcaption class="credit">Le pont Saint-Louis et ses falaises, vue ancienne. <a href="https://lechronoscaphe.com/le-pont-saint-louis-a-menton/" target="_blank" rel="noopener">lechronoscaphe.com</a>.</figcaption></figure></div>
-<div class="jp" role="tabpanel" id="jp11" aria-labelledby="jt11" hidden><div><h3>11 juin 1940 : les routes coupées, les villages vidés</h3><ul><li>Le général Olry fait détruire les routes qui mènent en France. Celle de Montgenèvre saute à l’entrée est du village.</li><li>Dans le Queyras, plus de mille habitants ont quitté la haute vallée du Guil pendant la nuit. <a href="queyras.html#les-habitants-quittent-la-haute-vallee">Lire le passage</a></li><li>En Ubaye, l’ordre est donné d’évacuer Larche, Meyronnes et Saint-Paul. <a href="ubaye.html#les-villages-se-vident">Lire le passage</a></li></ul></div><figure><img src="photos/repli-des-troupeaux-de-l-ubaye-juin-1940.webp" alt="Des centaines de moutons sous les arbres" loading="lazy"><figcaption class="credit">Le repli des troupeaux de l’Ubaye, en juin 1940. Photothèque du Secteur fortifié du Dauphiné, <a href="http://dignois.fr/Meyronnes-Larche/guerre2.pdf" target="_blank" rel="noopener">Catalogue de l’exposition de 2010, Archives départementales des Alpes-de-Haute-Provence</a>.</figcaption></figure></div>
-<div class="jp" role="tabpanel" id="jp13" aria-labelledby="jt13" hidden><div><h3>13 juin 1940 : les premiers tués de l’Ubaye</h3><ul><li>Un bombardement tue Hubert Bonnard et Pierre Bonniol à Malboisset, près de Larche. <a href="ubaye.html#les-villages-se-vident">Lire le passage</a></li><li>Dans l’Authion, deux lieutenants, l’un français et l’autre italien, se parlent sans combattre. <a href="alpes-maritimes.html#deux-rencontres-au-capelet">Lire le passage</a></li></ul></div><figure><img src="photos/col-de-raus-avant-poste.webp" alt="Des abris et des tranchées sur une croupe herbeuse" loading="lazy"><figcaption class="credit">L’avant-poste du col de Raus vu du ciel, en 2019. Daniel Ellena et Philippe Cuny, <a href="https://www.maginot.org/f225/raus_fr.htm" target="_blank" rel="noopener">maginot.org</a>.</figcaption></figure></div>
-<div class="jp" role="tabpanel" id="jp14" aria-labelledby="jt14" hidden><div><h3>14 juin 1940 : la mort de Jean Rigot</h3><ul><li>Au même endroit, l’alpin Jean Rigot est tué derrière son fusil-mitrailleur. Il avait vingt-trois ans. <a href="alpes-maritimes.html#deux-rencontres-au-capelet">Lire le passage</a></li><li>Les mortiers de Sainte-Agnès tirent au-dessus de Menton. <a href="alpes-maritimes.html#sainte-agnes-au-dessus-de-la-mer">Lire le passage</a></li></ul></div><figure><img src="photos/redoute-des-trois-communes-et-authion-2.webp" alt="Un petit fort de pierre sur une crête verte, dans les nuages" loading="lazy"><figcaption class="credit">La redoute des Trois-Communes, dans l’Authion. J.-C. Fayet, Département des Alpes-Maritimes, <a href="https://randoxygene.departement06.fr/annuaire-general/la-redoute-pointe-des-trois-communes" target="_blank" rel="noopener">randoxygene.departement06.fr</a>.</figcaption></figure></div>
-<div class="jp" role="tabpanel" id="jp17" aria-labelledby="jt17" hidden><div><h3>17 juin 1940 : les crêtes changent de mains</h3><ul><li>Au Montgenèvre, une première attaque de nuit échoue contre l’observatoire du mont Quitaine. <a href="brianconnais.html#la-barriere-se-ferme">Lire le passage</a></li><li>La division Assietta s’empare des sommets qui dominent le Chenaillet. <a href="brianconnais.html#un-piton-sous-les-obus">Lire le passage</a></li><li>En Ubaye, la tourelle de Roche-la-Croix commence à tirer. <a href="ubaye.html#la-tourelle-de-roche-la-croix">Lire le passage</a></li></ul></div><figure><img src="photos/capitaine-hyvert-et-ses-officiers-sur-la-tourelle-de-roche-l.webp" alt="Cinq hommes en béret sur une tourelle d&#x27;acier, devant des sommets enneigés" loading="lazy"><figcaption class="credit">Le capitaine Hyvert et ses officiers sur la tourelle de Roche-la-Croix. Photothèque du Secteur fortifié du Dauphiné, <a href="http://dignois.fr/Meyronnes-Larche/guerre2.pdf" target="_blank" rel="noopener">Catalogue de l’exposition de 2010, Archives départementales des Alpes-de-Haute-Provence</a>.</figcaption></figure></div>
-<div class="jp" role="tabpanel" id="jp18" aria-labelledby="jt18" hidden><div><h3>18 juin 1940 : douze prisonniers à Maison-Méane</h3><ul><li>La section du lieutenant Costa de Beauregard capture douze Italiens près de Larche. <a href="ubaye.html#les-premiers-contacts">Lire le passage</a></li><li>L’artillerie italienne prend pour cible le barrage de Montgenèvre à partir de 10 h 40. <a href="brianconnais.html#l-assaut-du-village">Lire le passage</a></li><li>Lyon est déclarée ville ouverte. Les troupes françaises se replieront jusqu’à l’Isère. <a href="voreppe-et-le-rhone.html#de-lyon-a-l-isere">Lire le passage</a></li></ul></div><figure><img src="photos/route-du-col-de-larche-coupee-par-une-mine.webp" alt="Des hommes au travail sur un versant éventré" loading="lazy"><figcaption class="credit">La route du col de Larche coupée par une mine. Photothèque du Secteur fortifié du Dauphiné, <a href="http://dignois.fr/Meyronnes-Larche/guerre2.pdf" target="_blank" rel="noopener">Catalogue de l’exposition de 2010, Archives départementales des Alpes-de-Haute-Provence</a>.</figcaption></figure></div>
-<div class="jp" role="tabpanel" id="jp20" aria-labelledby="jt20" hidden><div><h3>20 juin 1940 : l’assaut de Montgenèvre</h3><ul><li>À Rome, Mussolini ordonne d’attaquer dès le lendemain. Il ne veut pas recevoir Nice des mains des Allemands. <a href="voreppe-et-le-rhone.html#grenoble-un-objectif-demande-par-rome">Lire le passage</a></li><li>À Montgenèvre, la division Sforzesca attaque le village et les bois voisins. Elle est arrêtée. <a href="brianconnais.html#l-assaut-du-village">Lire le passage</a></li><li>Le fort du Janus reçoit 300 obus tirés du Chaberton.</li><li>Dans le Queyras, un obus met le feu à Ristolas. <a href="queyras.html#ristolas-et-la-monta-en-feu">Lire le passage</a></li><li>Au pont Saint-Louis, neuf hommes repoussent une colonne de deux cents Italiens. <a href="alpes-maritimes.html#neuf-hommes-contre-une-colonne">Lire le passage</a></li></ul></div><figure><img src="photos/crete-du-janus-vue-annotee.webp" alt="Une crête enneigée avec cinq cercles rouges numérotés" loading="lazy"><figcaption class="credit">La crête du Janus sous la neige. Les cercles signalent les blocs et la caserne. <a href="https://atf40.1fr1.net/t803-fort-du-chaberton-et-ouvrage-du-janus" target="_blank" rel="noopener">atf40.1fr1.net</a>.</figcaption></figure></div>
-<div class="jp" role="tabpanel" id="jp21" aria-labelledby="jt21"><div><h3>21 juin 1940 : l’offensive commence</h3><ul><li>L’armée italienne du nord attaque de la Savoie au Queyras. Celle du sud n’est pas prête et attend le lendemain.</li><li>Les mortiers français mettent hors de combat la plus grande partie de la batterie du Chaberton. <a href="brianconnais.html#six-tourelles-hors-de-combat">Lire le passage</a></li><li>En Savoie, les Italiens attaquent la Redoute Ruinée, la Turra, le Mont-Froid et le vallon du Fréjus. <a href="savoie.html#la-redoute-ruinee">Lire le passage</a></li><li>À Abriès, le lieutenant Duisit demande à l’artillerie de tirer sur sa propre position. <a href="queyras.html#l-artillerie-tire-sur-abries">Lire le passage</a></li><li>Un train blindé s’approche de Menton et tire sur le Cap-Martin. <a href="alpes-maritimes.html#le-train-blinde-et-le-mont-agel">Lire le passage</a></li></ul></div><figure><img src="photos/chaberton-fort-italien.webp" alt="Huit tours rondes de pierre alignées sur un sommet, au-dessus des nuages" loading="lazy"><figcaption class="credit">Les huit tours de la batterie du Chaberton, aujourd’hui. Les tourelles étaient posées à leur sommet. Bertrand Bodin, <a href="https://www.bodinphoto.com/folio/648/media/1WM2TQP1OLH03ZNK67YPTC/fort-du-chaberton-et-les-ruines-de-l-ancien-camp-militaire.html" target="_blank" rel="noopener">bodinphoto.com</a>.</figcaption></figure></div>
-<div class="jp" role="tabpanel" id="jp22" aria-labelledby="jt22" hidden><div><h3>22 juin 1940 : Menton et Bramans</h3><ul><li>Trois cents obus tombent sur le Cap-Martin en quarante-cinq minutes. <a href="alpes-maritimes.html#le-cap-martin-sous-les-bombes">Lire le passage</a></li><li>Bramans est prise. Seize hommes sont capturés dans les casemates du Mollard et des Arcellins. <a href="savoie.html#seize-hommes-laisses-sur-place">Lire le passage</a></li><li>En Maurienne, des renforts montent à Bissorte par le téléphérique du barrage. <a href="genie-et-telepheriques.html#des-renforts-par-le-cable-du-barrage">Lire le passage</a></li><li>En Ubaye, l’attaque commence vers Larche, Fouillouse et Maurin. <a href="ubaye.html#une-offensive-sur-toute-la-vallee">Lire le passage</a></li><li>Sur le Rhône, les Allemands entrent en Savoie par un pont resté intact, à Culoz. <a href="voreppe-et-le-rhone.html#les-ponts-intacts-de-culoz">Lire le passage</a></li></ul></div><figure><img src="photos/cap-martin-1.webp" alt="Une façade de béton rose et sa grille, sous les pins" loading="lazy"><figcaption class="credit">Le Cap-Martin, l’entrée de l’ouvrage. <a href="https://cotedazurfrance.com/offers/forts-tour-in-menton-riviera-merveilles-roquebrune-cap-martin-en-3124214/" target="_blank" rel="noopener">cotedazurfrance.com</a>.</figcaption></figure></div>
-<div class="jp" role="tabpanel" id="jp23" aria-labelledby="jt23" hidden><div><h3>23 juin 1940 : la chute du Chenaillet</h3><ul><li>Le poste de l’adjudant-chef Béraud est submergé vers 11 h 30 après cinq jours de bombardement. <a href="brianconnais.html#quatre-pigeons">Lire le passage</a></li><li>Au-dessus de Séez, une mine arrête la colonne de chars légers descendue du Petit-Saint-Bernard. <a href="savoie.html#des-chars-sur-la-route-du-petit-saint-bernard">Lire le passage</a></li><li>Près d’Abriès, six Français ramènent cinquante-deux prisonniers du bois de la Garcine. <a href="queyras.html#au-bois-de-la-garcine">Lire le passage</a></li><li>À Viraysse, les éclaireurs-skieurs arrivent au secours de la garnison encerclée. <a href="ubaye.html#viraysse-encerclee">Lire le passage</a></li><li>Le pont Saint-Louis est attaqué par derrière et tient. <a href="alpes-maritimes.html#neuf-hommes-contre-une-colonne">Lire le passage</a></li><li>À Voreppe, devant Grenoble, les chars allemands sont arrêtés. <a href="voreppe-et-le-rhone.html#le-premier-assaut">Lire le passage</a></li></ul></div><figure><img src="photos/gondran-e-cloche.webp" alt="Une cloche d&#x27;acier affleurant sur une dalle, devant une vallée verte et des sommets" loading="lazy"><figcaption class="credit">Gondran E : le dessus de l’ouvrage et sa cloche, face aux alpages. Fre Do, <a href="https://www.labatailledesalpes.fr/sites/hautes-alpes/brainconnais/gondrans/les-ouvrages-du-gondran-le-fort-du-gondran-e/" target="_blank" rel="noopener">La bataille des Alpes</a>.</figcaption></figure></div>
-<div class="jp" role="tabpanel" id="jp24" aria-labelledby="jt24" hidden><div><h3>24 juin 1940 : le dernier jour</h3><ul><li>Au Pas-du-Roc, le Lavoir tire sur l’ouvrage voisin pour en chasser les assaillants. <a href="savoie.html#le-pas-du-roc-et-son-telepherique">Lire le passage</a></li><li>L’avant-poste du Fréjus repousse encore une attaque vers 22 heures. <a href="savoie.html#arrondaz-et-le-frejus-le-dernier-soir">Lire le passage</a></li><li>Aux Fourches, un lieutenant et un médecin français vont relever les blessés italiens. <a href="ubaye.html#aux-fourches">Lire le passage</a></li><li>À Voreppe, des canons amenés de Corps pendant la nuit brisent l’attaque allemande. <a href="voreppe-et-le-rhone.html#le-tir-regle-depuis-l-echaillon">Lire le passage</a></li><li>Les Italiens renoncent à envoyer par avion une compagnie à Grenoble. <a href="voreppe-et-le-rhone.html#grenoble-un-objectif-demande-par-rome">Lire le passage</a></li></ul></div><figure><img src="photos/pas-du-roc-vue-du-site.webp" alt="Un bloc de béton à trois créneaux au milieu des éboulis" loading="lazy"><figcaption class="credit">Le Pas-du-Roc, un bloc d’artillerie et ses créneaux. <a href="https://randonneessportives.over-blog.com/2014/07/fort-militaire-du-pas-du-roc-2395m-pointe-du-frejus-2934m-col-du-frejus-2540m.html" target="_blank" rel="noopener">randonneessportives.over-blog.com</a>.</figcaption></figure></div>
-<div class="jp" role="tabpanel" id="jp25" aria-labelledby="jt25" hidden><div><h3>25 juin 1940 : le cessez-le-feu</h3><ul><li>Les combats cessent à 0 h 35. Une partie de Menton et de la Haute-Maurienne est occupée.</li><li>À la Redoute Ruinée, le commandant du fort annonce l’armistice à la compagnie italienne venue l’attaquer. <a href="savoie.html#la-redoute-ruinee">Lire le passage</a></li><li>Au pont Saint-Louis, personne n’a été prévenu. <a href="alpes-maritimes.html#la-cle-du-poste">Lire le passage</a></li><li>En Ubaye, le colonel Dessaux transmet l’ordre de cesser le feu. « L’honneur est sauf », écrit-il à ses hommes. <a href="ubaye.html#quatre-cents-prisonniers">Lire le passage</a></li></ul></div><figure><img src="photos/ordre-general-du-colonel-dessaux-juin-1940.webp" alt="Une page tapée à la machine, signée et tamponnée" loading="lazy"><figcaption class="credit">L’ordre général du colonel Dessaux, 25 juin 1940. <a href="http://dignois.fr/Meyronnes-Larche/guerre2.pdf" target="_blank" rel="noopener">Catalogue de l’exposition de 2010, Archives départementales des Alpes-de-Haute-Provence</a>.</figcaption></figure></div>
-</div></div>
-<div class="bloc"><div class="tete"><h2>Les pertes des deux armées en juin 1940</h2><p>Ce tableau place côte à côte les bilans publiés en France et ceux de l’état-major italien. Ils se rejoignent dans le Briançonnais et dans les Alpes-Maritimes. Ils s’écartent en Savoie. Les disparus italiens sont à peu près aussi nombreux que les prisonniers comptés du côté français. Selon l’historien Giorgio Rochat, une partie d’entre eux sont pourtant des morts jamais retrouvés.</p></div><table class="lignes regard quatre"><thead><tr><th scope="col">Secteur</th><th scope="col">Pertes françaises</th><th scope="col">Pertes italiennes selon les études françaises</th><th scope="col">Pertes italiennes selon l’état-major italien</th></tr></thead><tbody><tr><th scope="row"><a href="savoie.html">Tarentaise</a></th><td data-c="Pertes françaises"><span>9 tués, 31 blessés ou disparus</span></td><td data-c="Pertes italiennes selon les études françaises"><span>52 tués, 734 blessés ou gelés, 6 prisonniers ou disparus</span></td><td data-c="Pertes italiennes selon l’état-major italien"><span>60 tués, 270 blessés, 123 gelés, 1 disparu</span></td></tr><tr><th scope="row"><a href="savoie.html">Maurienne</a></th><td data-c="Pertes françaises"><span>1 tué, 21 blessés, 61 prisonniers</span></td><td data-c="Pertes italiennes selon les études françaises"><span>153 tués, 460 blessés, 486 gelés, 39 prisonniers</span></td><td data-c="Pertes italiennes selon l’état-major italien"><span>126 tués, 510 blessés, 578 gelés, 41 disparus</span></td></tr><tr><th scope="row"><a href="brianconnais.html">Briançonnais</a></th><td data-c="Pertes françaises"><span>10 tués, 16 blessés, 19 prisonniers</span></td><td data-c="Pertes italiennes selon les études françaises"><span>140 tués, 553 blessés, 23 prisonniers</span></td><td data-c="Pertes italiennes selon l’état-major italien"><span>138 tués, 563 blessés, 8 gelés, 21 disparus</span></td></tr><tr><th scope="row"><a href="queyras.html">Queyras</a></th><td data-c="Pertes françaises"><span>À Abriès, le 21 juin : 4 tués, 7 blessés, 10 prisonniers</span></td><td data-c="Pertes italiennes selon les études françaises"><span>Plusieurs dizaines de tués et de blessés, 52 prisonniers</span></td><td data-c="Pertes italiennes selon l’état-major italien"><span>25 tués, 68 blessés, 58 disparus</span></td></tr><tr><th scope="row"><a href="ubaye.html">Ubaye</a></th><td data-c="Pertes françaises"><span>8 morts, 4 blessés</span></td><td data-c="Pertes italiennes selon les études françaises"><span>127 tués, 1 526 blessés ou gelés, 437 prisonniers</span></td><td data-c="Pertes italiennes selon l’état-major italien"><span>Jusqu’à la Tinée : 127 tués, 353 blessés, 197 gelés, 437 disparus</span></td></tr><tr><th scope="row"><a href="alpes-maritimes.html">Alpes-Maritimes</a></th><td data-c="Pertes françaises"><span>9 tués, 42 blessés, 33 prisonniers</span></td><td data-c="Pertes italiennes selon les études françaises"><span>179 tués, 813 blessés, 43 gelés, 106 prisonniers ou disparus</span></td><td data-c="Pertes italiennes selon l’état-major italien"><span>177 tués, 807 blessés, 43 gelés, 112 disparus</span></td></tr><tr class=tot><th scope="row">Ensemble du front</th><td data-c="Pertes françaises"><span>33 tués, 62 blessés, 155 prisonniers</span></td><td data-c="Pertes italiennes selon les études françaises"><span>Plus de 540 tués, plus de 2 200 blessés, près de 600 prisonniers</span></td><td data-c="Pertes italiennes selon l’état-major italien"><span>642 tués, 2 631 blessés, 2 151 gelés, 616 disparus</span></td></tr></tbody></table><p class="srcs">Les bilans italiens par secteur viennent d’un relevé dressé par unité le 18 juillet 1940. Leur total donne 660 tués et 953 gelés. L’état-major italien a retenu ensuite 642 tués et 2 151 gelés. Sources : Vincenzo Gallinari, <i>Le operazioni del giugno 1940 sulle Alpi occidentali</i>, Rome, 1981, <a href="https://archive.org/details/le-operazioni-del-giugno-1940-sulle-alpi-occidentali/page/206/mode/2up" target="_blank" rel="noopener">page 206</a> et <a href="https://archive.org/details/le-operazioni-del-giugno-1940-sulle-alpi-occidentali/page/266/mode/2up" target="_blank" rel="noopener">pages 265 à 270</a> ; <a href="http://dignois.fr/Meyronnes-Larche/guerre2.pdf" target="_blank" rel="noopener">catalogue de l’exposition de 2010 sur l’Ubaye</a> pour l’ensemble du front ; études de La bataille des Alpes, citées dans chaque chapitre. Giorgio Rochat compte <a href="https://journals.openedition.org/rha/187" target="_blank" rel="noopener">37 tués français</a> face aux Italiens.</p></div>
-<div class="bloc"><div class="tete"><h2>Vu du ciel</h2><p>Les mêmes lieux à l’été 1939 et après les combats, sur les photographies aériennes conservées par l’IGN.</p></div><div class="cmps"><figure class="cmp" id="vu-l-entree-du-tunnel-ferroviaire-a-modane"><div class="cv"><img src="photos/ciel-tunnel-modane-1945.webp" width="1400" height="997" alt="Photographie aérienne verticale, en noir et blanc : L&#x27;entrée du tunnel ferroviaire à Modane et ses abords" loading="lazy"><div class="ca"><img src="photos/ciel-tunnel-modane-1939.webp" width="1400" height="997" alt="Photographie aérienne verticale, en noir et blanc : L&#x27;entrée du tunnel ferroviaire à Modane et ses abords" loading="lazy"></div><span class="dt g">16 août 1939</span><span class="dt r">12 juillet 1945</span><i class="tr" aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="L&#x27;entrée du tunnel ferroviaire à Modane : comparer 16 août 1939 et 12 juillet 1945"></div><figcaption><h3>L’entrée du tunnel ferroviaire à Modane</h3><p>En 1939, les voies entrent sous la montagne. Le 15 septembre 1944, les Allemands font sauter le tunnel. Un large cratère a remplacé les rails. Le petit bloc au milieu des décombres est l’ancien magasin d’explosifs, appelé aujourd’hui la Maison penchée.</p><small>IGN, clichés de <a href="https://remonterletemps.ign.fr/telecharger/?lon=6.66785&amp;lat=45.19455&amp;z=15&amp;layer=pva&amp;year=1939&amp;mission=3534-0101&amp;image=IGNF_PVA_1-0__1939-08-16__C3534-0101_1939_F3534-3634_0599" target="_blank" rel="noopener">1939</a> et de <a href="https://remonterletemps.ign.fr/telecharger/?lon=6.66785&amp;lat=45.19455&amp;z=15&amp;layer=pva&amp;year=1945&amp;mission=3840-0081&amp;image=IGNF_PVA_1-0__1945-07-12__C3840-0081_1945_MISSIONALPES11_5052" target="_blank" rel="noopener">1945</a>.</small></figcaption></figure><figure class="cmp" id="vu-le-gondran-e"><div class="cv"><img src="photos/ciel-gondran-e-1945.webp" width="1400" height="997" alt="Photographie aérienne verticale, en noir et blanc : Gondran E et ses abords" loading="lazy"><div class="ca"><img src="photos/ciel-gondran-e-1939.webp" width="1400" height="997" alt="Photographie aérienne verticale, en noir et blanc : Gondran E et ses abords" loading="lazy"></div><span class="dt g">29 juillet 1939</span><span class="dt r">9 octobre 1945</span><i class="tr" aria-hidden="true"></i><input type="range" min="0" max="100" value="50" aria-label="Le Gondran E : comparer 29 juillet 1939 et 9 octobre 1945"></div><figcaption><h3>Le Gondran E</h3><p>En juillet 1939, les pentes sont intactes. En octobre 1945, des centaines de trous d’obus les criblent. Rien sur l’image ne dit s’ils datent de juin 1940 ou des combats de 1944 et 1945.</p><small>IGN, clichés de <a href="https://remonterletemps.ign.fr/telecharger/?lon=6.72034&amp;lat=44.89314&amp;z=15&amp;layer=pva&amp;year=1939&amp;mission=3536-0011&amp;image=IGNF_PVA_1-0__1939-07-29__C3536-0011_1939_F3536_0112" target="_blank" rel="noopener">1939</a> et de <a href="https://remonterletemps.ign.fr/telecharger/?lon=6.72034&amp;lat=44.89314&amp;z=15&amp;layer=pva&amp;year=1945&amp;mission=3840-0171&amp;image=IGNF_PVA_1-0__1945-10-09__C3840-0171_1945_MISSIONALPES22_5087" target="_blank" rel="noopener">1945</a>. <a href="ouvrages.html#gondran-e">Voir la fiche</a></small></figcaption></figure></div><p style="margin:26px 0 0"><a class="bt" href="vu-du-ciel.html">Voir les 38 lieux</a></p></div>
-<div class="bloc"><div class="tete"><h2>Des Alpes à la Résistance</h2><p>Plusieurs officiers de juin 1940 se retrouvent dans les maquis. Un <a href="de-la-frontiere-a-la-resistance.html">chapitre</a> suit leur parcours.</p></div><ul class="liste3"><li><a href="de-la-frontiere-a-la-resistance.html#tom-morel-de-sainte-foy-aux-glieres">Tom Morel et Jean Bulle</a><span>Deux chefs d’éclaireurs-skieurs de Tarentaise et du Beaufortain. Ils meurent en 1944, l’un aux Glières, l’autre en Savoie.</span></li><li><a href="de-la-frontiere-a-la-resistance.html#roland-costa-de-beauregard-de-viraysse-au-vercors">Costa de Beauregard et Le Ray</a><span>L’un a défendu Viraysse, l’autre commandait au col de Granon. Ils se retrouvent dans le Vercors, puis face au Mont-Cenis en 1945.</span></li><li><a href="https://mich59139.github.io/carte194408/" target="_blank" rel="noopener">Dauphiné 1940-1944</a><span>Le site consacré à la Résistance, à la répression et à la Libération en Isère, dans la Drôme et dans les Hautes-Alpes.</span></li></ul></div>
-</div>
+<a class="saut" href="#contenu" data-saut>Aller au contenu</a>
+<header>
+  <div class="hd"><div class="large">
+    <a class="mq" href="#accueil"><b>La ligne Maginot des Alpes</b><span>Un récit, de 1920 à nos jours</span></a>
+    <form role="search" data-cherche><label class="lu-seul" for="ch-haut">Chercher un village, un fort, un soldat ou un mot</label><input class="champ" id="ch-haut" type="search" placeholder="Un village, un fort, un nom" autocomplete="off"><button class="bt">Chercher</button></form>
+    <div class="outils"><a href="#chercher">Chercher</a><button type="button" id="b-menu" aria-expanded="false" aria-controls="menu">Menu</button></div>
+  </div></div>
+  <nav class="mn" id="menu" aria-label="Rubriques"><div class="large">
+    <a href="#histoire" data-r="histoire">L’histoire</a><a href="#decouvertes" data-r="decouvertes">Les découvertes</a><a href="#lieux" data-r="lieux">Les lieux</a><a href="#personnes" data-r="personnes">Les personnes</a><a href="#dossiers" data-r="dossiers">Les dossiers</a><a href="#a-propos" data-r="a-propos">À propos</a><a href="contact.html">Contact</a>
+  </div></nav>
+</header>
+
+<main id="contenu" tabindex="-1">
+  <section class="hero"><img src="recit/img/montagnards-en-colonne.webp" alt="" fetchpriority="high"><div class="large">
+    <h1>Par quelle force d’âme des hommes enfermés dans le roc ou postés sur les crêtes, pour certains sous la neige, ont-ils tenu les cols des Alpes en juin&nbsp;1940, quand tout cédait derrière eux&nbsp;?</h1>
+    <p>Le 10&nbsp;juin&nbsp;1940, l’Italie déclara la guerre à une France déjà vaincue dans le Nord.</p>
+  </div></section>
+  <p class="large" id="attente" role="status" style="padding-top:24px">Le récit se charge…</p>
 </main>
-<footer><div class="large"><p>La ligne Maginot des Alpes. Site réalisé par Michel Thuillier, membre des Amis de l’Histoire du Pays Vizillois. Projet non commercial. Les textes et les images portent leur source. <a href="contact.html">Contact et mentions légales</a></p></div></footer>
-<script src="data/recherche.js"></script>
-<script src="js/site.js"></script>
+
+<footer class="pied"><div class="large">
+  <p><b>La ligne Maginot des Alpes.</b> Site réalisé par Michel Thuillier, membre des Amis de l’Histoire du Pays Vizillois. Projet non commercial. Les textes et les images portent leur source.</p>
+  <ul><li><a href="#histoire">Le sommaire du récit</a></li><li><a href="#chemins">Les chemins de traverse</a></li><li><a href="#visite">Entrer dans un ouvrage</a></li><li><a href="#mots">Les mots du sujet</a></li></ul>
+  <ul><li><a href="carte.html">La carte</a></li><li><a href="hommes.html">La liste des hommes</a></li><li><a href="sources.html">Les sources</a></li><li><a href="https://mich59139.github.io/carte194408/">La Résistance en Dauphiné</a></li><li><a href="contact.html">Contact et mentions légales</a></li></ul>
+</div></footer>
+
+<dialog id="volet" aria-labelledby="volet-t"></dialog>
+<nav id="barre" class="barre" aria-label="Lecture en cours" hidden></nav>
+
+<script src="recit/lib/leaflet.js"></script>
+<script src="recit/recit.js"></script>
 </body>
 </html>

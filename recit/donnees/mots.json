@@ -1,0 +1,21 @@
+[
+{"k":"alpini","n":"Alpini","x":"Infanterie de montagne de l’armée italienne, reconnaissable à la plume de son chapeau. Le mot est le pluriel italien d’*alpino*.","sc":["e4-hostilites"]},
+{"k":"avantposte","n":"Avant-poste","x":"Petite position tenue par une vingtaine ou une trentaine d’hommes, tout près de la frontière. Elle donne l’alerte et retarde l’ennemi pendant que les ouvrages placés en arrière se préparent à tirer.","sc":["e0-enveloppe"]},
+{"k":"baf","n":"Bataillon alpin de forteresse","x":"Unité chargée de garder les ouvrages et leurs abords. Les sept premiers bataillons furent créés en 1935 et recrutaient beaucoup dans les vallées voisines. Leurs soldats s’appelaient des alpins.","sc":["e3-roche"]},
+{"k":"batterie","n":"Batterie","x":"Groupe de canons, le plus souvent quatre, tirant sous les ordres d’un même chef. Le mot désigne aussi le fort qui les abrite, comme à Viraysse ou au Chaberton.","sc":["e1-nuages"]},
+{"k":"benne","n":"Benne","x":"Caisse suspendue au câble d’un téléphérique. À Roche-la-Croix, l’une d’elles pouvait descendre un blessé couché.","sc":["e2-bennes"]},
+{"k":"bersagliers","n":"Bersagliers","x":"Fantassins légers de l’armée italienne, connus pour les plumes de coq de leur casque. En 1940, certains se déplaçaient à motocyclette.","sc":["e5-chars"]},
+{"k":"pilule","n":"Blockhaus et « pilule briançonnaise »","x":"Un blockhaus est un petit abri fortifié. Celui que les soldats surnommaient la « pilule briançonnaise » ne pouvait contenir que deux hommes.","sc":["e5-abries"]},
+{"k":"casemate","n":"Casemate","x":"Abri de béton percé d’ouvertures par lesquelles tirent des canons ou des mitrailleuses.","sc":["e2-argent"]},
+{"k":"chasseurs","n":"Chasseurs alpins","x":"Soldats français formés au combat en montagne, reconnaissables à leur large béret. Leurs bataillons tenaient garnison au pied des Alpes.","sc":["e3-skieurs"]},
+{"k":"eclaireurs","n":"Éclaireurs-skieurs","x":"Sections d’une quarantaine d’hommes capables de vivre et de combattre en altitude toute l’année. Créées en 1930, elles étaient trente et une avant la guerre et quatre-vingt-dix-neuf au cours de l’hiver suivant.","sc":["e3-skieurs"]},
+{"k":"maginot","n":"Ligne Maginot","x":"Ensemble de fortifications bâti par la France le long de ses frontières à partir de 1928. Il porte le nom du ministre qui fit voter ses crédits en janvier 1930. Dans les Alpes, il ne forme pas un mur continu : il ferme les routes, les cols et les vallées.","sc":["e0-exode"]},
+{"k":"ligneverte","n":"Ligne verte","x":"Limite du territoire français occupé par l’Italie après l’armistice de juin 1940. Trois autres lignes l’accompagnaient : la rouge pour les routes du ravitaillement, la violette pour la zone démilitarisée et la bleue pour la zone contrôlée.","sc":["e8-ligne"]},
+{"k":"maquis","n":"Maquis","x":"Groupe de résistants vivant cachés dans la montagne ou la forêt. Plusieurs maquis des Alpes formèrent à l’automne de 1944 des bataillons de l’armée française.","sc":["e9-patrouilles"]},
+{"k":"mortier","n":"Mortier","x":"Arme à tube court qui tire très haut. Son obus retombe presque à la verticale et peut atteindre un but caché derrière une crête.","sc":["e1-nuages"]},
+{"k":"ouvrage","n":"Ouvrage","x":"Fort moderne presque entièrement souterrain. Des galeries creusées dans la montagne relient la caserne, les réserves et l’usine électrique à des blocs de béton, qui seuls dépassent du sol.","sc":["e1-degoutte"]},
+{"k":"pigeon","n":"Pigeon voyageur","x":"Oiseau dressé à regagner son colombier. Il portait un message quand le téléphone et la radio se taisaient. En juin 1940, plusieurs postes du Briançonnais s’en servirent.","sc":["e7-pigeons"]},
+{"k":"telepherique","n":"Téléphérique militaire","x":"Câble tendu sur des pylônes pour hisser le ciment, les vivres et les munitions là où nulle route n’arrivait. Dix-neuf lignes sont décrites dans le chapitre qui leur est consacré.","sc":["e1-degoutte"]},
+{"k":"tirailleurs","n":"Tirailleurs sénégalais","x":"Soldats recrutés dans toute l’Afrique occidentale française et non au seul Sénégal. Ceux des Échelles venaient pour la plupart du Mali actuel.","sc":["e6-tirailleurs"]},
+{"k":"tourelle","n":"Tourelle","x":"Coupole d’acier qui protège des canons et tourne sur elle-même. Dans certains ouvrages, elle s’élève pour tirer, puis rentre dans le béton.","sc":["e1-nuages"]}
+]
